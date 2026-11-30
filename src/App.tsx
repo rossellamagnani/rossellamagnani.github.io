@@ -2315,7 +2315,7 @@ export default function App() {
   const project = caseStudies.find(item => item.slug === path)
   const pageName = path === 'about' ? 'About' : path === 'oltre-lascolto' ? "Oltre l'ascolto" : project?.title
   useEffect(() => {
-    document.title = pageName ? `${pageName} · Rossella Magnani` : 'Rossella Magnani · Exhibition and experiential designer'
+    document.title = pageName ? `${pageName} · Rossella Magnani` : 'Rossella Magnani · Visual designer'
     // a description per page, for search engines and screening tools
     const description = project
       ? `${project.title} (${project.year}). ${project.type}. ${project.team}. Role: ${project.role}. ${project.shortCopy}`
