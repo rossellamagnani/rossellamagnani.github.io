@@ -1778,7 +1778,7 @@ function About() {
               'Branding and editorial: developed visual identities, editorial projects and multimedia content for crowdfunding campaigns, from concept to final cut.',
               'Cultural and social initiatives: managed digital and physical touchpoints for cultural and social impact projects.',
             ]],
-            ['Communication Design Intern', 'DCode, Turin', '2024', [
+            ['Communication Design Intern', 'DCODE, Turin', '2024', [
               'Designed brand identities, custom patterns and pitch presentations for corporate and luxury clients (300 hours).',
             ]],
           ]}
