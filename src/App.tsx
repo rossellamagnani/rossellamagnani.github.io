@@ -1806,7 +1806,7 @@ function About() {
         <section className="about-section about-details shell reveal">
           <div>
             <div className="section-label">Education</div>
-            <p>MSc Communication Design, Politecnico di Milano, 2024–present</p>
+            <p>MSc Communication Design, Politecnico di Milano, 2024–2026, 110/110 cum laude</p>
             <p>BSc Communication Design, Politecnico di Torino, 2021–2024</p>
             <p>General English Intensive Program, EC English Language Centres, New York, 2021</p>
           </div>
