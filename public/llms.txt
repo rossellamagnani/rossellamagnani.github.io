@@ -24,8 +24,6 @@ Tools: Rhinoceros, AutoCAD, Blender, InDesign, Illustrator, Photoshop, After Eff
 
 Exhibition design, accessibility and visual identity. A design concept for the exhibition of Pavia's University Library, developed with Spazio Geco: an audit of the existing exhibition, thirteen design principles, an accessible visual identity and a new plan with seven stations for sighted, partially sighted and blind visitors. Role: audit, research, exhibition and visual design.
 
-## Pasticceria 900 (/pasticceria-900) (2024, individual, commission)
-
 Packaging design for the focaccia of Pasticceria 900 in Salsomaggiore Terme, in use since 2024: a pattern drawn from the Liberty style of the town, lettering, layout and copy. Role: pattern, lettering, layout and copy.
 
 ## Oltre l'ascolto (/oltre-lascolto) (2025, group of 5, Politecnico di Milano)
@@ -39,6 +37,8 @@ Exhibition and editorial design with AI. An exhibition concept for MEET Digital 
 ## Marco Magnani Art (/marco-magnani-art) (2025, individual)
 
 Brand identity and art direction for a hyperrealist painter: logotype from the artist's signature, type system, framing system and brand manual, shown in mockups.
+
+## Pasticceria 900 (/pasticceria-900) (2024, individual, commission)
 
 ## Crossing Kyiv (/crossing-kyiv) (2025, internship at T12 Lab, with Design4Ukraine)
 
