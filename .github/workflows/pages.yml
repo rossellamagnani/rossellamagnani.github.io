@@ -39,7 +39,7 @@ jobs:
           REPO: ${{ github.event.repository.name }}
       - name: One page per address, so links to a project open directly
         run: |
-          for page in about oltre-la-teca oltre-lascolto sovrapposizioni marco-magnani-art crossing-kyiv brera-district a-drop-of-corruption; do
+          for page in about oltre-la-teca pasticceria-900 oltre-lascolto sovrapposizioni marco-magnani-art crossing-kyiv brera-district a-drop-of-corruption; do
             mkdir -p "dist/$page"
             cp dist/index.html "dist/$page/index.html"
           done

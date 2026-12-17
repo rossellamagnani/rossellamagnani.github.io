@@ -47,6 +47,7 @@ function Arrow({ direction = 'right', className = '' }: { direction?: 'right' | 
 
 const projects: { title: string; type: string; slug: string; lang?: 'it'; image: string; video?: string; focus?: string; whole?: boolean; crop?: { x: number; y: number; zoom: number } }[] = [
   { title: 'Oltre la teca di vetro', type: 'EXHIBITION DESIGN · ACCESSIBILITY', slug: 'oltre-la-teca', lang: 'it', image: '/projects/oltre-la-teca/librarian.svg', focus: '62% 50%' },
+  { title: 'Pasticceria 900', type: 'PACKAGING · VISUAL DESIGN', slug: 'pasticceria-900', image: '/projects/pasticceria-900/stacked.jpg' },
   { title: "Oltre l'ascolto", type: 'MULTISENSORY DESIGN · ACCESSIBILITY', slug: 'oltre-lascolto', lang: 'it', image: '/media/176474d496.gif' },
   { title: 'Sovrapposizioni', type: 'EXHIBITION DESIGN · AI', slug: 'sovrapposizioni', lang: 'it', image: '/media/141ddc64b5.jpg' },
   { title: 'Marco Magnani Art', type: 'BRAND IDENTITY · ART DIRECTION', slug: 'marco-magnani-art', image: '/media/6eb7ffe7a5.jpg' },
@@ -388,6 +389,62 @@ const caseStudies = [
         // the frames sit on an empty border: show only the open book (x, y, width, height of 1932 × 1333)
         crop: [204, 168, 1524, 940, 1932, 1333] as const,
       },
+    ],
+  },
+  {
+    slug: 'pasticceria-900',
+    title: 'Pasticceria 900',
+    lead: 'A box for the focaccia of a pastry shop in Salsomaggiore Terme, drawn from the Liberty style of the town.',
+    type: 'Packaging design, pattern design, lettering',
+    year: '2024',
+    context: 'Commission from Pasticceria 900, Salsomaggiore Terme · In use since 2024',
+    team: 'Individual project',
+    role: 'Pattern, lettering, layout and copy',
+    tools: 'Illustrator',
+    shortTitle: 'How can a box stand out on the counter and still feel like a gift?',
+    shortCopy: "Pasticceria 900 asked for a box for its focaccia that would be more recognisable and elegant enough to give as a gift. I designed the pattern, the lettering, the layout and the copy, working with the shop's existing logo. The pattern takes its cue from the Liberty style of Salsomaggiore and from the twentieth century that the name recalls. The box has been in use since 2024.",
+    summary: 'The box in mockups: on the counter, in the hand and on the breakfast table.',
+    quickSteps: [
+      ['01 / Brief', 'A box that is easy to recognise and elegant enough to give as a gift.'],
+      ['02 / Method', 'A geometric pattern drawn from the Liberty heritage of Salsomaggiore, paired with a tall serif lettering.'],
+      ['03 / Outcome', 'A box with a rope handle, two versions of the pattern for the lid and the sides, and a short text on the back, in use since 2024.'],
+    ],
+    challenge:
+      'Pasticceria 900 is a pastry shop in Salsomaggiore Terme. Its focaccia needed a box that people would recognise at a glance and would be happy to carry as a gift, while staying true to the character of the shop and of its town.',
+    research: [
+      {
+        title: 'A town shaped by Liberty',
+        copy: "Salsomaggiore Terme is known for its Liberty and Art Déco architecture, and the shop's name recalls the twentieth century. The project starts from this heritage and turns it into a contemporary graphic language.",
+      },
+      {
+        title: 'One pattern, two scales',
+        copy: 'The pattern is built from circles and four-pointed stars. On the lid it becomes a dense frame of petals around the logo, while on the sides it grows larger, so the box reads well both up close and from across the counter.',
+      },
+      {
+        title: 'Lettering and words',
+        copy: 'The name of the product is set in a tall serif lettering that wraps around the corners of the box, together with the number 900. On the back, a short text I wrote speaks about tradition, craft and quality ingredients.',
+      },
+    ],
+    insight: 'A heritage pattern, redrawn so the box reads from across the counter.',
+    processTitle: 'A box drawn from Salsomaggiore',
+    processDescription: 'Scroll sideways',
+    // beside the title: the stacked boxes, in their own proportions; below, the turning box and the mockups
+    cover: {
+      src: '/projects/pasticceria-900/stacked.jpg',
+      alt: 'Mockup: a stack of Pasticceria 900 boxes, cream and red, with the Liberty pattern, the FOCACCIA 900 lettering and rope handles.',
+      whole: true,
+    },
+    outcome: [
+      { src: '/projects/pasticceria-900/rotation.mp4', alt: 'Animation: the Pasticceria 900 box turning to show the lid, the lettering on the sides and the text on the back.', poster: '/projects/pasticceria-900/rotation-poster.jpg', autoPlay: true, controls: false },
+      { src: '/projects/pasticceria-900/open-box.jpg', alt: 'Mockup: hands lifting the focaccia out of the open box, with the pattern inside the lid.', tall: true },
+      { src: '/projects/pasticceria-900/box-and-focaccia.jpg', alt: 'Mockup: the closed box with the LA FOCACCIA lettering beside the focaccia on a cake stand.', tall: true },
+      { src: '/projects/pasticceria-900/lid-top.jpg', alt: 'Mockup: the lid from above, with the Pasticceria 900 logo inside a frame of red and cream petals.', tall: true },
+      { src: '/projects/pasticceria-900/side-detail.jpg', alt: 'Mockup: detail of the side of the box, with the large pattern of circles and stars, the rope handle and the number 900.', tall: true },
+      { src: '/projects/pasticceria-900/two-boxes.jpg', alt: 'Mockup: two boxes, one held in the hands showing the text on the back about tradition, craft and quality ingredients.', tall: true },
+      { src: '/projects/pasticceria-900/carried.jpg', alt: 'Mockup: the box carried under the arm by its rope handle.', tall: true },
+      { src: '/projects/pasticceria-900/breakfast.jpg', alt: 'Mockup: the box with a slice of focaccia and a cappuccino.', tall: true },
+      { src: '/projects/pasticceria-900/slice.jpg', alt: 'A slice of focaccia with candied fruit and raisins on a plate.', tall: true },
+      { src: '/projects/pasticceria-900/three-boxes.jpg', alt: 'Mockup: three boxes balanced on one another, showing the lid and the FOCACCIA lettering.', tall: true },
     ],
   },
   {
@@ -1054,7 +1111,7 @@ function ProjectCase({ project }: { project: (typeof caseStudies)[number] }) {
   type Pic = { src: string; alt: string }
   const media = project as {
     cover?: Pic & { focus?: string; crop?: readonly number[]; poster?: string; loopSilently?: boolean; whole?: boolean }
-    outcome?: (Pic & { tall?: boolean; crop?: readonly number[]; poster?: string; autoPlay?: boolean })[]
+    outcome?: (Pic & { tall?: boolean; crop?: readonly number[]; poster?: string; autoPlay?: boolean; controls?: boolean })[]
     deep?: {
       context?: Pic
       framework?: Pic
@@ -1071,7 +1128,7 @@ function ProjectCase({ project }: { project: (typeof caseStudies)[number] }) {
   }
   const deep = media.deep
   // projects without the optional deep dive (no research material shown)
-  const noDeepDive = ['crossing-kyiv', 'a-drop-of-corruption', 'brera-district'].includes(project.slug)
+  const noDeepDive = ['crossing-kyiv', 'a-drop-of-corruption', 'brera-district', 'pasticceria-900'].includes(project.slug)
   const [deepView, setDeepView] = useState(false)
   const projectIndex = projects.findIndex(item => item.slug === project.slug)
   const nextProject = projects[(projectIndex + 1) % projects.length]
@@ -1319,7 +1376,7 @@ function ProjectCase({ project }: { project: (typeof caseStudies)[number] }) {
             <OutcomeRows
               items={
                 media.outcome
-                  ? media.outcome.map(({ src, alt, tall, crop, poster, autoPlay }) => ({ src, alt, tall, crop, poster, autoPlay, caption: alt }))
+                  ? media.outcome.map(({ src, alt, tall, crop, poster, autoPlay, controls }) => ({ src, alt, tall, crop, poster, autoPlay, controls, caption: alt }))
                   : project.slug === 'a-drop-of-corruption'
                     ? [{ caption: `${project.title}: video` }]
                     : [
