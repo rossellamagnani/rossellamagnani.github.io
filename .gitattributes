@@ -150,3 +150,4 @@ public/CV_Rossella_Magnani.pdf -filter -diff -merge binary
 
 # Pictures and videos of the site, stored directly in git (not LFS) so GitHub Pages can serve them
 public/media/** -filter -diff -merge binary
+public/projects/** -filter -diff -merge binary
