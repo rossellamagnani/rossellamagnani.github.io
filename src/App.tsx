@@ -403,7 +403,7 @@ const caseStudies = [
     tools: 'Illustrator',
     shortTitle: 'How can a box stand out on the counter and still feel like a gift?',
     shortCopy: "Pasticceria 900 asked for a box for its focaccia that would be more recognisable and elegant enough to give as a gift. I designed the pattern, the lettering, the layout and the copy, working with the shop's existing logo. The pattern takes its cue from the Liberty style of Salsomaggiore and from the twentieth century that the name recalls. The box has been in use since 2024.",
-    summary: 'The box on the counter, in the hand and on the breakfast table.',
+    summary: 'The box on the counter, in the hand and at the table.',
     quickSteps: [
       ['01 / Brief', 'A box that is easy to recognise and elegant enough to give as a gift.'],
       ['02 / Method', 'A geometric pattern drawn from the Liberty heritage of Salsomaggiore, paired with a tall serif lettering.'],
@@ -436,14 +436,13 @@ const caseStudies = [
     },
     outcome: [
       { src: '/projects/pasticceria-900/three-boxes.jpg', alt: 'Mockup: three boxes balanced on one another, showing the lid and the FOCACCIA lettering.' },
-      { src: '/projects/pasticceria-900/open-box.jpg', alt: 'Mockup: hands lifting the focaccia out of the open box, with the pattern inside the lid.' },
-      { src: '/projects/pasticceria-900/box-and-focaccia.jpg', alt: 'Mockup: the closed box with the LA FOCACCIA lettering beside the focaccia on a cake stand.' },
-      { src: '/projects/pasticceria-900/lid-top.jpg', alt: 'Mockup: the lid from above, with the Pasticceria 900 logo inside a frame of red and cream petals.' },
-      { src: '/projects/pasticceria-900/side-detail.jpg', alt: 'Mockup: detail of the side of the box, with the large pattern of circles and stars, the rope handle and the number 900.' },
-      { src: '/projects/pasticceria-900/two-boxes.jpg', alt: 'Mockup: two boxes, one held in the hands showing the text on the back about tradition, craft and quality ingredients.' },
       { src: '/projects/pasticceria-900/carried.jpg', alt: 'Mockup: the box carried under the arm by its rope handle.' },
-      { src: '/projects/pasticceria-900/breakfast.jpg', alt: 'Mockup: the box with a slice of focaccia and a cappuccino.' },
+      { src: '/projects/pasticceria-900/side-detail.jpg', alt: 'Mockup: detail of the side of the box, with the large pattern of circles and stars, the rope handle and the number 900.' },
+      { src: '/projects/pasticceria-900/lid-top.jpg', alt: 'Mockup: the lid from above, with the Pasticceria 900 logo inside a frame of red and cream petals.' },
+      { src: '/projects/pasticceria-900/open-box.jpg', alt: 'Mockup: hands lifting the focaccia out of the open box, with the pattern inside the lid.' },
       { src: '/projects/pasticceria-900/slice.jpg', alt: 'A slice of focaccia with candied fruit and raisins on a plate.' },
+      { src: '/projects/pasticceria-900/two-boxes.jpg', alt: 'Mockup: two boxes, one held in the hands showing the text on the back about tradition, craft and quality ingredients.' },
+      { src: '/projects/pasticceria-900/box-and-focaccia.jpg', alt: 'Mockup: the closed box with the LA FOCACCIA lettering beside the focaccia on a cake stand.' },
     ],
   },
   {
