@@ -403,7 +403,7 @@ const caseStudies = [
     tools: 'Illustrator',
     shortTitle: 'How can a box stand out on the counter and still feel like a gift?',
     shortCopy: "Pasticceria 900 asked for a box for its focaccia that would be more recognisable and elegant enough to give as a gift. I designed the pattern, the lettering, the layout and the copy, working with the shop's existing logo. The pattern takes its cue from the Liberty style of Salsomaggiore and from the twentieth century that the name recalls. The box has been in use since 2024.",
-    summary: 'The box on the counter, in the hand and on the breakfast table.',
+    summary: 'The box on the counter, in the hand and at the table.',
     quickSteps: [
       ['01 / Brief', 'A box that is easy to recognise and elegant enough to give as a gift.'],
       ['02 / Method', 'A geometric pattern drawn from the Liberty heritage of Salsomaggiore, paired with a tall serif lettering.'],
@@ -436,14 +436,13 @@ const caseStudies = [
     },
     outcome: [
       { src: '/projects/pasticceria-900/three-boxes.jpg', alt: 'Mockup: three boxes balanced on one another, showing the lid and the FOCACCIA lettering.' },
-      { src: '/projects/pasticceria-900/open-box.jpg', alt: 'Mockup: hands lifting the focaccia out of the open box, with the pattern inside the lid.' },
-      { src: '/projects/pasticceria-900/box-and-focaccia.jpg', alt: 'Mockup: the closed box with the LA FOCACCIA lettering beside the focaccia on a cake stand.' },
-      { src: '/projects/pasticceria-900/lid-top.jpg', alt: 'Mockup: the lid from above, with the Pasticceria 900 logo inside a frame of red and cream petals.' },
+      { src: '/projects/pasticceria-900/carried.jpg', alt: 'Mockup: the box carried under the arm by its rope handle.', pair: true },
       { src: '/projects/pasticceria-900/side-detail.jpg', alt: 'Mockup: detail of the side of the box, with the large pattern of circles and stars, the rope handle and the number 900.' },
-      { src: '/projects/pasticceria-900/two-boxes.jpg', alt: 'Mockup: two boxes, one held in the hands showing the text on the back about tradition, craft and quality ingredients.' },
-      { src: '/projects/pasticceria-900/carried.jpg', alt: 'Mockup: the box carried under the arm by its rope handle.' },
-      { src: '/projects/pasticceria-900/breakfast.jpg', alt: 'Mockup: the box with a slice of focaccia and a cappuccino.' },
+      { src: '/projects/pasticceria-900/lid-top.jpg', alt: 'Mockup: the lid from above, with the Pasticceria 900 logo inside a frame of red and cream petals.' },
+      { src: '/projects/pasticceria-900/open-box.jpg', alt: 'Mockup: hands lifting the focaccia out of the open box, with the pattern inside the lid.' },
       { src: '/projects/pasticceria-900/slice.jpg', alt: 'A slice of focaccia with candied fruit and raisins on a plate.' },
+      { src: '/projects/pasticceria-900/two-boxes.jpg', alt: 'Mockup: two boxes, one held in the hands showing the text on the back about tradition, craft and quality ingredients.' },
+      { src: '/projects/pasticceria-900/box-and-focaccia.jpg', alt: 'Mockup: the closed box with the LA FOCACCIA lettering beside the focaccia on a cake stand.' },
     ],
   },
   {
@@ -798,8 +797,9 @@ function ImageWall({
 // `crop` shows only part of a picture: [x, y, width, height, picture width, picture height] in pixels
 // `full` spreads a very wide picture (a score, a panorama) across all seven columns
 // `span` sets a wider landscape picture by hand: it ends on the last column
+// `pair` puts this picture and the next one side by side, 3 columns each
 // `squareOnPhone` crops a wide video with its subject in the middle to a square on phones, so the subject reads larger
-type OutcomePic = { src?: string; alt?: string; caption: string; tall?: boolean; full?: boolean; span?: number; squareOnPhone?: boolean; phoneSrc?: string; phonePoster?: string; poster?: string; autoPlay?: boolean; controls?: boolean; crop?: readonly number[] }
+type OutcomePic = { src?: string; alt?: string; caption: string; tall?: boolean; pair?: boolean; full?: boolean; span?: number; squareOnPhone?: boolean; phoneSrc?: string; phonePoster?: string; poster?: string; autoPlay?: boolean; controls?: boolean; crop?: readonly number[] }
 function OutcomeRows({ items, turn = 0 }: { items: OutcomePic[]; turn?: number }) {
   type Cell = OutcomePic & { start: number; span: number; shift?: boolean }
   const rows: Cell[][] = []
@@ -813,6 +813,10 @@ function OutcomeRows({ items, turn = 0 }: { items: OutcomePic[]; turn?: number }
     if (a.full) {
       rows.push([{ ...a, start: 1, span: 7 }])
       i += 1
+    } else if (a.pair && b) {
+      // two pictures side by side, 3 columns each
+      rows.push([{ ...a, start: 2, span: 3 }, { ...b, start: 5, span: 3 }])
+      i += 2
     } else if (a.span) {
       rows.push([{ ...a, start: 8 - a.span, span: a.span }])
       i += 1
@@ -1110,7 +1114,7 @@ function ProjectCase({ project }: { project: (typeof caseStudies)[number] }) {
   type Pic = { src: string; alt: string }
   const media = project as {
     cover?: Pic & { focus?: string; crop?: readonly number[]; poster?: string; loopSilently?: boolean; whole?: boolean }
-    outcome?: (Pic & { tall?: boolean; crop?: readonly number[]; poster?: string; autoPlay?: boolean; controls?: boolean })[]
+    outcome?: (Pic & { tall?: boolean; pair?: boolean; crop?: readonly number[]; poster?: string; autoPlay?: boolean; controls?: boolean })[]
     deep?: {
       context?: Pic
       framework?: Pic
@@ -1375,7 +1379,7 @@ function ProjectCase({ project }: { project: (typeof caseStudies)[number] }) {
             <OutcomeRows
               items={
                 media.outcome
-                  ? media.outcome.map(({ src, alt, tall, crop, poster, autoPlay, controls }) => ({ src, alt, tall, crop, poster, autoPlay, controls, caption: alt }))
+                  ? media.outcome.map(({ src, alt, tall, pair, crop, poster, autoPlay, controls }) => ({ src, alt, tall, pair, crop, poster, autoPlay, controls, caption: alt }))
                   : project.slug === 'a-drop-of-corruption'
                     ? [{ caption: `${project.title}: video` }]
                     : [
