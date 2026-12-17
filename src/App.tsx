@@ -439,7 +439,7 @@ const caseStudies = [
       { src: '/projects/pasticceria-900/carried.jpg', alt: 'Mockup: the box carried under the arm by its rope handle.', pair: true },
       { src: '/projects/pasticceria-900/side-detail.jpg', alt: 'Mockup: detail of the side of the box, with the large pattern of circles and stars, the rope handle and the number 900.' },
       { src: '/projects/pasticceria-900/lid-top.jpg', alt: 'Mockup: the lid from above, with the Pasticceria 900 logo inside a frame of red and cream petals.' },
-      { src: '/projects/pasticceria-900/open-box.jpg', alt: 'Mockup: hands lifting the focaccia out of the open box, with the pattern inside the lid.' },
+      { src: '/projects/pasticceria-900/open-box.jpg', alt: 'Mockup: hands lifting the focaccia out of the open box, with the pattern inside the lid.', pair: true },
       { src: '/projects/pasticceria-900/slice.jpg', alt: 'A slice of focaccia with candied fruit and raisins on a plate.' },
       { src: '/projects/pasticceria-900/two-boxes.jpg', alt: 'Mockup: two boxes, one held in the hands showing the text on the back about tradition, craft and quality ingredients.' },
       { src: '/projects/pasticceria-900/box-and-focaccia.jpg', alt: 'Mockup: the closed box with the LA FOCACCIA lettering beside the focaccia on a cake stand.' },
