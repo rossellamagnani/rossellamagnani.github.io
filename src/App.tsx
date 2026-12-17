@@ -436,7 +436,7 @@ const caseStudies = [
     },
     outcome: [
       { src: '/projects/pasticceria-900/three-boxes.jpg', alt: 'Mockup: three boxes balanced on one another, showing the lid and the FOCACCIA lettering.' },
-      { src: '/projects/pasticceria-900/carried.jpg', alt: 'Mockup: the box carried under the arm by its rope handle.' },
+      { src: '/projects/pasticceria-900/carried.jpg', alt: 'Mockup: the box carried under the arm by its rope handle.', pair: true },
       { src: '/projects/pasticceria-900/side-detail.jpg', alt: 'Mockup: detail of the side of the box, with the large pattern of circles and stars, the rope handle and the number 900.' },
       { src: '/projects/pasticceria-900/lid-top.jpg', alt: 'Mockup: the lid from above, with the Pasticceria 900 logo inside a frame of red and cream petals.' },
       { src: '/projects/pasticceria-900/open-box.jpg', alt: 'Mockup: hands lifting the focaccia out of the open box, with the pattern inside the lid.' },
@@ -797,8 +797,9 @@ function ImageWall({
 // `crop` shows only part of a picture: [x, y, width, height, picture width, picture height] in pixels
 // `full` spreads a very wide picture (a score, a panorama) across all seven columns
 // `span` sets a wider landscape picture by hand: it ends on the last column
+// `pair` puts this picture and the next one side by side, 3 columns each
 // `squareOnPhone` crops a wide video with its subject in the middle to a square on phones, so the subject reads larger
-type OutcomePic = { src?: string; alt?: string; caption: string; tall?: boolean; full?: boolean; span?: number; squareOnPhone?: boolean; phoneSrc?: string; phonePoster?: string; poster?: string; autoPlay?: boolean; controls?: boolean; crop?: readonly number[] }
+type OutcomePic = { src?: string; alt?: string; caption: string; tall?: boolean; pair?: boolean; full?: boolean; span?: number; squareOnPhone?: boolean; phoneSrc?: string; phonePoster?: string; poster?: string; autoPlay?: boolean; controls?: boolean; crop?: readonly number[] }
 function OutcomeRows({ items, turn = 0 }: { items: OutcomePic[]; turn?: number }) {
   type Cell = OutcomePic & { start: number; span: number; shift?: boolean }
   const rows: Cell[][] = []
@@ -812,6 +813,10 @@ function OutcomeRows({ items, turn = 0 }: { items: OutcomePic[]; turn?: number }
     if (a.full) {
       rows.push([{ ...a, start: 1, span: 7 }])
       i += 1
+    } else if (a.pair && b) {
+      // two pictures side by side, 3 columns each
+      rows.push([{ ...a, start: 2, span: 3 }, { ...b, start: 5, span: 3 }])
+      i += 2
     } else if (a.span) {
       rows.push([{ ...a, start: 8 - a.span, span: a.span }])
       i += 1
@@ -1109,7 +1114,7 @@ function ProjectCase({ project }: { project: (typeof caseStudies)[number] }) {
   type Pic = { src: string; alt: string }
   const media = project as {
     cover?: Pic & { focus?: string; crop?: readonly number[]; poster?: string; loopSilently?: boolean; whole?: boolean }
-    outcome?: (Pic & { tall?: boolean; crop?: readonly number[]; poster?: string; autoPlay?: boolean; controls?: boolean })[]
+    outcome?: (Pic & { tall?: boolean; pair?: boolean; crop?: readonly number[]; poster?: string; autoPlay?: boolean; controls?: boolean })[]
     deep?: {
       context?: Pic
       framework?: Pic
@@ -1374,7 +1379,7 @@ function ProjectCase({ project }: { project: (typeof caseStudies)[number] }) {
             <OutcomeRows
               items={
                 media.outcome
-                  ? media.outcome.map(({ src, alt, tall, crop, poster, autoPlay, controls }) => ({ src, alt, tall, crop, poster, autoPlay, controls, caption: alt }))
+                  ? media.outcome.map(({ src, alt, tall, pair, crop, poster, autoPlay, controls }) => ({ src, alt, tall, pair, crop, poster, autoPlay, controls, caption: alt }))
                   : project.slug === 'a-drop-of-corruption'
                     ? [{ caption: `${project.title}: video` }]
                     : [
