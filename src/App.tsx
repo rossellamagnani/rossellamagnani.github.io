@@ -2035,8 +2035,8 @@ function About() {
           <h1>I design the moment when content meets people in a physical space.</h1>
           <div className="about-hero__bio">
             <p>
-              I&apos;m Rossella, a visual designer based in Milan. I work on exhibitions, visual
-              identities and multisensory experiences, translating cultural and brand content into
+              I&apos;m Rossella, a visual designer based in Milan. I work on visual identities,
+              exhibitions and multisensory experiences, translating cultural and brand content into
               spaces, objects and graphics designed for the widest possible audience.
             </p>
             <p>
