@@ -1998,3 +1998,14 @@ figure.placeholder.hero__media.is-cropped .placeholder__surface { aspect-ratio: 
 }
 .teca-plan__dot { background: #fff; color: #161616; border-color: #161616; }
 .teca-plan__dot.is-current { background: #61242D; color: #fff; border-color: #61242D; }
+
+/* The plan: map, a line of dots for the stations, and the chosen station below, one column, centred */
+.teca-plan { display: flex !important; flex-direction: column; align-items: center; }
+.teca-plan__hint { text-align: center; }
+.teca-plan__map { width: min(100%, 1000px) !important; margin-inline: auto !important; }
+.teca-plan__side { width: min(100%, 640px); display: flex; flex-direction: column; align-items: center; }
+.teca-plan__track { width: 100%; margin-top: clamp(28px, 4vw, 48px); padding-bottom: 0; }
+.teca-plan .teca-plan__station { text-align: center !important; border-top: 0 !important; margin-top: 28px !important; padding-top: 0 !important; min-height: 150px; }
+@media (max-width: 760px), (max-width: 1024px) and (orientation: portrait) {
+  .teca-plan .teca-plan__station { min-height: 180px; }
+}
