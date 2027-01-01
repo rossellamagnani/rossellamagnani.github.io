@@ -462,7 +462,7 @@ const caseStudies = [
     lead: 'A new visual identity for ballerette Roma, imagined for its new shop in London.',
     type: 'Brand identity, packaging, campaign',
     year: '2026',
-    context: 'Self-initiated project, not commissioned · Concept for the London expansion',
+    context: 'Self-initiated project, not commissioned · Concept for the London shop',
     team: 'Individual project',
     role: 'Visual identity, patterns, packaging, merchandise and campaign',
     tools: 'Illustrator, Photoshop',
