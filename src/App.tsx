@@ -49,6 +49,7 @@ const projects: { title: string; type: string; slug: string; lang?: 'it'; image:
   { title: 'Oltre la teca di vetro', type: 'EXHIBITION DESIGN · ACCESSIBILITY', slug: 'oltre-la-teca', lang: 'it', image: '/projects/oltre-la-teca/librarian.svg', focus: '62% 50%' },
   { title: "Oltre l'ascolto", type: 'MULTISENSORY DESIGN · ACCESSIBILITY', slug: 'oltre-lascolto', lang: 'it', image: '/media/176474d496.gif' },
   { title: 'Gi Group Italy', type: 'BRAND IDENTITY · CAMPAIGNS', slug: 'gi-group', image: '/projects/gi-group/lobby-poster.jpg', focus: '62% 50%' },
+  { title: 'Epassi Italia', type: 'BRAND TRANSITION · SOCIAL MEDIA', slug: 'epassi', image: '' },
   { title: 'Sovrapposizioni', type: 'EXHIBITION DESIGN · AI', slug: 'sovrapposizioni', lang: 'it', image: '/media/141ddc64b5.jpg' },
   { title: 'Marco Magnani Art', type: 'BRAND IDENTITY · ART DIRECTION', slug: 'marco-magnani-art', image: '/media/6eb7ffe7a5.jpg' },
   { title: 'Pasticceria 900', type: 'PACKAGING · VISUAL DESIGN', slug: 'pasticceria-900', image: '/projects/pasticceria-900/stacked.jpg' },
@@ -495,6 +496,31 @@ const caseStudies = [
       { src: '/projects/gi-group/branch-poster-davide.jpg', alt: "Branch poster: Davide, logistics operator, 'Il tuo ruolo non racconta tutta la tua storia'.", tall: true },
       { src: '/projects/gi-group/branch-poster-vito.jpg', alt: "Branch poster: Vito, catering assistant, 'Il tuo ruolo non racconta tutta la tua storia'.", tall: true },
     ],
+  },
+  {
+    slug: 'epassi',
+    title: 'Epassi Italia',
+    lead: "Guiding Eudaimon's transition into Epassi Italia, from local pioneer to part of a European leader.",
+    type: 'Brand transition, social media, website',
+    year: '2026',
+    context: 'Internship at CBA Design Italy · for Epassi Italia',
+    team: 'Group project, CBA Design Italy team',
+    role: 'Social media and website for the transition',
+    tools: 'To be confirmed',
+    shortTitle: "Safeguard what exists. Build what's next.",
+    shortCopy:
+      "Founded in 2002, Eudaimon was the first organisation to structure corporate welfare in Italy and, over twenty years, became the country's benchmark in the sector. After its acquisition by Epassi, the Finnish fintech and European leader in employee benefits, Eudaimon was about to become Epassi Italia. The challenge was to find the common ground between two identities and to protect everything that twenty years of trust had built. During my internship at CBA Design Italy, within the agency team, I took care of the social media and the website for the transition.",
+    summary: 'From Eudaimon to Epassi Italia, on social media and the web.',
+    quickSteps: [
+      ['01 / Common ground', 'A pioneer in Italy and a European disruptor, sharing the same belief: wellbeing is not a perk, it is a right.'],
+      ['02 / Positioning', 'A brand that uses technology not only to simplify, but to give meaning to wellness, guiding people towards deeper and more informed choices.'],
+      ['03 / Outcome', 'Social media and website that carry the change from Eudaimon to Epassi Italia.'],
+    ],
+    challenge: '',
+    research: [{ title: '', copy: '' }],
+    insight: '',
+    processTitle: '',
+    processDescription: '',
   },
   {
     slug: 'brera-district',
@@ -1182,7 +1208,7 @@ function ProjectCase({ project }: { project: (typeof caseStudies)[number] }) {
   }
   const deep = media.deep
   // projects without the optional deep dive (no research material shown)
-  const noDeepDive = ['crossing-kyiv', 'a-drop-of-corruption', 'brera-district', 'pasticceria-900', 'gi-group'].includes(project.slug)
+  const noDeepDive = ['crossing-kyiv', 'a-drop-of-corruption', 'brera-district', 'pasticceria-900', 'gi-group', 'epassi'].includes(project.slug)
   const [deepView, setDeepView] = useState(false)
   const projectIndex = projects.findIndex(item => item.slug === project.slug)
   const nextProject = projects[(projectIndex + 1) % projects.length]
