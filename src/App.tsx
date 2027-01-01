@@ -1526,7 +1526,7 @@ function ProjectCase({ project }: { project: (typeof caseStudies)[number] }) {
   const deep = media.deep
   // projects without the optional deep dive (no research material shown)
   const noDeepDive = ['crossing-kyiv', 'a-drop-of-corruption', 'brera-district', 'pasticceria-900', 'ballerette', 'gi-group', 'epassi'].includes(project.slug)
-  const [deepView, setDeepView] = useState(false)
+  const deepView = true
   const projectIndex = projects.findIndex(item => item.slug === project.slug)
   const nextProject = projects[(projectIndex + 1) % projects.length]
   const researchCards = Array.from({ length: 3 }, (_, index) =>
@@ -1623,38 +1623,7 @@ function ProjectCase({ project }: { project: (typeof caseStudies)[number] }) {
         </section>
 
         {!noDeepDive && (
-          <section className="reading-mode shell reveal" aria-label="Reading mode">
-            <button
-              type="button"
-              className="reading-action"
-              aria-expanded={deepView}
-              onClick={() => setDeepView(current => !current)}
-            >
-              <span>
-                <strong>{deepView ? 'Ready to wrap up?' : 'Got more time?'}</strong>
-                <small>{deepView ? 'Close research and continue to the outcome' : 'Optional deep dive · Explore the process in 5 min'}</small>
-              </span>
-              <i aria-hidden="true">{deepView ? '−' : '+'}</i>
-            </button>
-          </section>
-        )}
-
-        {!noDeepDive && (
         <div className="expanded-research deep-content">
-          <section id="challenge" className="section shell challenge reveal">
-            <div className="section-label">Challenge</div>
-            <div className="challenge__copy">
-              <p>{project.challenge}</p>
-            </div>
-            <blockquote>
-              <Lines text={project.slug === 'sovrapposizioni'
-                ? '"Neither entirely the machine\'s, nor entirely the human\'s."'
-                : project.slug === 'marco-magnani-art'
-                  ? '"Bridging the art gallery and the architectural firm."' : project.slug === 'brera-district' ? '"Celebrated for its art, closed to its own creative community."'
-                : project.lead} />
-            </blockquote>
-          </section>
-
           {project.slug === 'sovrapposizioni' && deep?.works ? (
             <SovrapposizioniDeep project={project} deep={deep} />
           ) : media.manual ? (
@@ -1821,7 +1790,7 @@ function SovrapposizioniDeep({
   project: (typeof caseStudies)[number]
   deep: { generated?: { src: string; alt: string }[]; works?: { src: string; alt: string }[]; editorial?: { src: string; alt: string }[]; book?: { src: string; alt: string }[] }
 }) {
-  const [authorship, masters, dialogue, beyond, translation] = project.research
+  const [, masters, , beyond] = project.research
   const pictures = (list?: { src: string; alt: string }[], turn = 0) =>
     list && <OutcomeRows turn={turn} items={list.map(pic => ({ ...pic, caption: pic.alt }))} />
   return (
@@ -1835,15 +1804,6 @@ function SovrapposizioniDeep({
         </div>
         {deep.generated && <ImageWall pictures={deep.generated} label="Images generated while training the AI" />}
 
-        {[authorship, dialogue].map((text, index) => (
-          <Fragment key={text.title}>
-            <div className="sv-text reveal">
-              <SectionHeading number={String(index + 2).padStart(2, '0')}>{text.title}</SectionHeading>
-              <p>{text.copy}</p>
-            </div>
-            {pictures(deep.works?.slice(index, index + 1), index + 1)}
-          </Fragment>
-        ))}
       </section>
 
       <section id="insight" className="insight reveal">
@@ -1855,25 +1815,12 @@ function SovrapposizioniDeep({
 
       <section className="section shell research sv-deep">
         <div className="sv-text reveal">
-          <SectionHeading number="04">{beyond.title}</SectionHeading>
+          <SectionHeading number="02">{beyond.title}</SectionHeading>
           <p>{beyond.copy}</p>
         </div>
         {pictures(deep.book)}
       </section>
 
-      <section id="process" className="section process reveal">
-        <div className="process-sticky">
-          <div className="shell process__head">
-            <div className="section-label">05</div>
-            <h2><Lines text={translation.title} /></h2>
-            <p className="sv-strip-copy">{translation.copy}</p>
-            <p className="process__hint">Scroll sideways <Arrow /></p>
-          </div>
-          <div className="process-strip" tabIndex={0} role="region" aria-label="The editorial object, scroll sideways">
-            {deep.editorial?.map(({ src, alt }) => <Placeholder key={src} caption={alt} alt={alt} src={src} />)}
-          </div>
-        </div>
-      </section>
     </>
   )
 }
@@ -1985,7 +1932,7 @@ function TecaDeep({
   project: (typeof caseStudies)[number]
   teca: { existing: ManualPic[]; identity: ManualPic[]; space: (ManualPic & { tall?: boolean })[] }
 }) {
-  const [existing, approach, principles, identity, space] = project.research
+  const [, approach, principles, , space] = project.research
   const pictures = (list: (ManualPic & { tall?: boolean })[], turn = 0) => (
     <OutcomeRows turn={turn} items={list.map(pic => ({ ...pic, caption: pic.alt }))} />
   )
@@ -1999,9 +1946,7 @@ function TecaDeep({
     <>
       <section id="research" className="section shell research sv-deep">
         <div className="section-label reveal">Research</div>
-        {text('01', existing)}
-        <ImageWall pictures={teca.existing} label="Photographs of the existing exhibition" rows={2} pauseOnHover={false} slow />
-        {text('02', approach)}
+        {text('01', approach)}
         <div className="approaches reveal">
           {[
             ['Integrative approach', '«Librària», the existing exhibition', 'What should the visitor see?', 'How do I make this content usable by those who cannot see it?'],
@@ -2016,7 +1961,7 @@ function TecaDeep({
             </div>
           ))}
         </div>
-        {text('03', principles)}
+        {text('02', principles)}
         <p className="principles__hint" aria-hidden="true">Scroll sideways <Arrow /></p>
         <ol className="principles reveal" tabIndex={0} aria-label="The thirteen principles, scroll sideways">
           {TECA_PRINCIPLES.map(([title, copy]) => (
@@ -2036,10 +1981,7 @@ function TecaDeep({
       </section>
 
       <section className="section shell research sv-deep">
-        {text('04', identity)}
-        <TypeSpecimen />
-        {pictures(teca.identity)}
-        {text('05', space)}
+        {text('03', space)}
         <TecaPlan />
         {pictures(teca.space, 2)}
       </section>
@@ -2057,7 +1999,7 @@ function MarcoMagnaniDeep({
   project: (typeof caseStudies)[number]
   manual: { logotype: ManualPic[]; pages: ManualPic[]; pagesVideo: ManualPic; unveiling: ManualPic }
 }) {
-  const [presence, , language, unveiling] = project.research
+  const [, , language] = project.research
   const pictures = (list: ManualPic[], turn = 0) => (
     <OutcomeRows turn={turn} items={list.map(pic => ({ ...pic, caption: pic.alt }))} />
   )
@@ -2067,18 +2009,13 @@ function MarcoMagnaniDeep({
         <div className="section-label reveal">Research</div>
 
         <div className="sv-text reveal">
-          <SectionHeading number="01">{presence.title}</SectionHeading>
-          <p>{presence.copy}</p>
-        </div>
-
-        <div className="sv-text reveal">
-          <SectionHeading number="02">{language.title}</SectionHeading>
+          <SectionHeading number="01">{language.title}</SectionHeading>
           <p>{language.copy}</p>
         </div>
         {pictures(manual.logotype)}
 
         <div className="sv-text reveal">
-          <SectionHeading number="03">The brand manual</SectionHeading>
+          <SectionHeading number="02">The brand manual</SectionHeading>
           <p>
             Everything is collected in a brand manual: the brand and copy strategy, the messaging, the visual
             guidelines for logotype, colour and typography, and the applications.
@@ -2092,14 +2029,6 @@ function MarcoMagnaniDeep({
           <div className="section-label">Key insight</div>
           <p><Lines text={project.insight} /></p>
         </div>
-      </section>
-
-      <section className="section shell research sv-deep">
-        <div className="sv-text reveal">
-          <SectionHeading number="04">{unveiling.title}</SectionHeading>
-          <p>{unveiling.copy}</p>
-        </div>
-        {pictures([manual.unveiling], 2)}
       </section>
     </>
   )
@@ -2517,7 +2446,7 @@ function Home() {
 }
 
 function CaseStudy() {
-  const [deepView, setDeepView] = useState(false)
+  const deepView = true
 
   useEffect(() => {
     const revealObserver = new IntersectionObserver(
@@ -2614,51 +2543,12 @@ function CaseStudy() {
           </div>
         </section>
 
-        <section className="reading-mode shell reveal" aria-label="Reading mode">
-          <button
-            type="button"
-            className="reading-action"
-            aria-expanded={deepView}
-            onClick={() => setDeepView(current => !current)}
-          >
-            <span>
-              <strong>{deepView ? 'Ready to wrap up?' : 'Got more time?'}</strong>
-              <small>{deepView ? 'Close research and continue to the outcome' : 'Optional deep dive · Explore the process in 5 min'}</small>
-            </span>
-            <i aria-hidden="true">{deepView ? '−' : '+'}</i>
-          </button>
-        </section>
-
         <div className="expanded-research deep-content">
-        <section id="challenge" className="section shell challenge reveal">
-          <div className="section-label">Challenge</div>
-          <div className="challenge__copy">
-            <p>
-              How might sound become an experience shared beyond the act of hearing? The project
-              investigates how people with hearing and visual disabilities can encounter electronic
-              music through image, touch, vibration and material form.
-            </p>
-          </div>
-          <blockquote><Lines text="“A sound is not only heard. It can be seen and held.”" /></blockquote>
-        </section>
-
         <section id="research" className="section shell research">
           <div className="section-label reveal">Research</div>
 
-          <div className="research-row reveal">
-            <div className="research-copy">
-              <SectionHeading number="01">Historical research</SectionHeading>
-              <p>
-                The project starts at the Studio di Fonologia Musicale RAI, founded in Milan in 1955
-                by Luciano Berio and Bruno Maderna. Alongside the studios of Cologne, Paris and New
-                York, it was one of the places where composers and engineers reinvented music
-                through oscillators, filters and magnetic tape.
-              </p>
-            </div>
-          </div>
-
           <div className="research-block reveal">
-            <SectionHeading number="02–04">The instruments</SectionHeading>
+            <SectionHeading number="01">The instruments</SectionHeading>
             <p className="intro">
               Three machines built at the Studio became the starting point for a visual and tactile vocabulary.
             </p>
@@ -2682,7 +2572,7 @@ function CaseStudy() {
 
           <div className="research-row accessibility reveal">
             <div className="research-copy">
-              <SectionHeading number="05">Accessibility research</SectionHeading>
+              <SectionHeading number="02">Accessibility research</SectionHeading>
               <p>
                 A study of sensory translation explored how sound may be perceived through sight,
                 touch and vibration. In parallel, Braille tests shaped the scale, spacing and reading
@@ -2716,24 +2606,6 @@ function CaseStudy() {
           </div>
         </section>
 
-        <section id="process" className="section shell process-score reveal">
-          <div className="section-label">Process</div>
-          <h2><Lines text="From signal to surface" /></h2>
-          <p className="process-score__intro">
-            The intercode score lines up every scene of the video with the voice and the sounds, from
-            the opening titles to the closing credits.
-          </p>
-          <OutcomeRows
-            items={[
-              {
-                full: true,
-                caption: 'Intercode score of the video',
-                alt: "Intercode score: a timeline from 0:00 to 3:00 with the video's scenes in columns (opening titles, the Studio di Fonologia, the three instruments, the Studio's anniversary, closing credits) above the waveforms of the voice and of the sounds.",
-                src: '/projects/oltre/intercode-score.svg',
-              },
-            ]}
-          />
-        </section>
         </div>
 
         <section id="outcome" className="section shell outcome">
