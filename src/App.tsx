@@ -49,6 +49,7 @@ const projects: { title: string; type: string; slug: string; lang?: 'it'; image:
   { title: 'Oltre la teca di vetro', type: 'EXHIBITION DESIGN · ACCESSIBILITY', slug: 'oltre-la-teca', lang: 'it', image: '/projects/oltre-la-teca/librarian.svg', focus: '62% 50%' },
   { title: "Oltre l'ascolto", type: 'MULTISENSORY DESIGN · ACCESSIBILITY', slug: 'oltre-lascolto', lang: 'it', image: '/media/176474d496.gif' },
   { title: 'Gi Group Italy', type: 'BRAND IDENTITY · CAMPAIGNS', slug: 'gi-group', image: '/projects/gi-group/lobby-poster.jpg', focus: '62% 50%' },
+  { title: 'Epassi Italia', type: 'BRAND TRANSITION · SOCIAL MEDIA', slug: 'epassi', image: '/projects/epassi/greetings-1.jpg', focus: '50% 35%' },
   { title: 'Sovrapposizioni', type: 'EXHIBITION DESIGN · AI', slug: 'sovrapposizioni', lang: 'it', image: '/media/141ddc64b5.jpg' },
   { title: 'Marco Magnani Art', type: 'BRAND IDENTITY · ART DIRECTION', slug: 'marco-magnani-art', image: '/media/6eb7ffe7a5.jpg' },
   { title: 'Pasticceria 900', type: 'PACKAGING · VISUAL DESIGN', slug: 'pasticceria-900', image: '/projects/pasticceria-900/stacked.jpg' },
@@ -497,6 +498,92 @@ const caseStudies = [
     ],
   },
   {
+    slug: 'epassi',
+    title: 'Epassi Italia',
+    lead: "Guiding Eudaimon's transition into Epassi Italia, from local pioneer to part of a European leader.",
+    type: 'Brand transition, social media, website',
+    year: '2026',
+    context: 'Internship at CBA Design Italy · for Epassi Italia',
+    team: 'Group project, CBA Design Italy team',
+    role: 'Social media and website for the transition',
+    tools: 'Illustrator, Photoshop',
+    shortTitle: "Safeguard what exists. Build what's next.",
+    shortCopy:
+      "Founded in 2002, Eudaimon was the first organisation to structure corporate welfare in Italy and, over twenty years, became the country's benchmark in the sector. After its acquisition by Epassi, the Finnish fintech and European leader in employee benefits, Eudaimon was about to become Epassi Italia. The challenge was to find the common ground between two identities and to protect everything that twenty years of trust had built. During my internship at CBA Design Italy, within the agency team, I took care of the social media and the website for the transition.",
+    summary: 'From Eudaimon to Epassi Italia, on social media and the web.',
+    quickSteps: [
+      ['01 / Common ground', 'A pioneer in Italy and a European disruptor, sharing the same belief: wellbeing is not a perk, it is a right.'],
+      ['02 / Positioning', 'A brand that uses technology not only to simplify, but to give meaning to wellness, guiding people towards deeper and more informed choices.'],
+      ['03 / Outcome', 'Social media and website that carry the change from Eudaimon to Epassi Italia.'],
+    ],
+    challenge: '',
+    research: [{ title: '', copy: '' }],
+    insight: '',
+    processTitle: '',
+    processDescription: '',
+    cover: {
+      src: '/projects/epassi/greetings-1.jpg',
+      alt: "Epassi Christmas post: a family hugging under warm lights, 'Ti auguriamo di stare bene.'",
+    },
+    carousels: [
+      {
+        title: "Meal vouchers",
+        slides: [
+          { src: '/projects/epassi/meal-vouchers-1.jpg', alt: "Colleagues laughing at lunch: 'Coi colleghi, ma senza ordine del giorno.'" },
+          { src: '/projects/epassi/meal-vouchers-2.jpg', alt: "A man cooking: 'Quando ti scatta il momento Masterchef.'" },
+          { src: '/projects/epassi/meal-vouchers-3.jpg', alt: "A mother and daughter shopping: 'Menù speciali, che nascono fra carrelli e scaffali.'" },
+          { src: '/projects/epassi/meal-vouchers-4.jpg', alt: "A woman laughing at a party: 'Quelle cene che poi diventano serata.'" },
+          { src: '/projects/epassi/meal-vouchers-5.jpg', alt: "Closing slide on cream: 'A tavola, ovunque.' Discover the meal vouchers on epassi.it." },
+        ],
+      },
+      {
+        title: "Christmas gifts",
+        slides: [
+          { src: '/projects/epassi/gifts-1.jpg', alt: "Cover: two friends laughing among gifts, 'Il bello di fare un regalo.'" },
+          { src: '/projects/epassi/gifts-2.jpg', alt: "Slide for those who already know what to give and shop online from the sofa." },
+          { src: '/projects/epassi/gifts-3.jpg', alt: "Slide for those who find ideas window shopping under the Christmas lights." },
+          { src: '/projects/epassi/gifts-4.jpg', alt: "Closing slide on cream: 'A Natale conta il pensiero.' Discover the gift vouchers on epassi.it." },
+        ],
+      },
+      {
+        title: "A break from Christmas",
+        slides: [
+          { src: '/projects/epassi/christmas-break-1.jpg', alt: "Cover: a woman resting by the Christmas tree, 'Anche dal Natale serve una vacanza.'" },
+          { src: '/projects/epassi/christmas-break-2.jpg', alt: "A woman in a sauna: 'L'unica cosa che dovrebbe farti sudare durante le feste.'" },
+          { src: '/projects/epassi/christmas-break-3.jpg', alt: "A snowboarder lying in the snow: 'Una piccola fuga sulla neve, lontano da tutti.'" },
+          { src: '/projects/epassi/christmas-break-4.jpg', alt: "A woman doing yoga: 'Inspira. Espira. Non pensare al cenone.'" },
+          { src: '/projects/epassi/christmas-break-5.jpg', alt: "Two women at an exhibition: 'Qualcosa da ammirare oltre ad albero e presepe.'" },
+          { src: '/projects/epassi/christmas-break-6.jpg', alt: "Closing slide on cream: 'Queste feste, regalati un po' di tempo per te.'" },
+        ],
+      },
+      {
+        title: "Holidays 2027",
+        slides: [
+          { src: '/projects/epassi/holidays-card-1.jpg', alt: "A tropical beach: 'Anche a te e famiglia!' Use your welfare credit to book your 2027 holidays." },
+          { src: '/projects/epassi/holidays-card-2.jpg', alt: "Second version of the card, with the headline only." },
+        ],
+      },
+      {
+        title: "Year-end report",
+        slides: [
+          { src: '/projects/epassi/year-end-report-1.jpg', alt: "Cover: two people hugging, 'Le cose che non metterai nel tuo report di fine 2026.'" },
+          { src: '/projects/epassi/year-end-report-2.jpg', alt: "'Le volte in cui hai chiuso il computer mezz'ora prima.'" },
+          { src: '/projects/epassi/year-end-report-3.jpg', alt: "'I pomeriggi in cui hai avuto tempo anche per giocare.'" },
+          { src: '/projects/epassi/year-end-report-4.jpg', alt: "'Le passeggiate dalle quali non avevi fretta di tornare.'" },
+          { src: '/projects/epassi/year-end-report-5.jpg', alt: "'Le cose che hai studiato per il solo piacere di imparare.'" },
+          { src: '/projects/epassi/year-end-report-6.jpg', alt: "Closing slide on cream: 'Non tutto ciò che conta si può misurare.'" },
+        ],
+      },
+      {
+        title: "Meal voucher card",
+        slides: [
+          { src: '/projects/epassi/meal-voucher-card-1.jpg', alt: "Cream version: 'Buoni propositi, buone abitudini, buone occasioni, buoni pasto.'" },
+          { src: '/projects/epassi/meal-voucher-card-2.jpg', alt: "Orange version: 'Buoni propositi, buone abitudini, buone notizie, buoni pasto.'" },
+        ],
+      },
+    ],
+  },
+  {
     slug: 'brera-district',
     title: 'PRO Brera',
     lead: 'Making the invisible student community of Brera visible again.',
@@ -850,6 +937,95 @@ function ImageWall({
 // `span` sets a wider landscape picture by hand: it ends on the last column
 // `pair` puts this picture and the next one side by side, 3 columns each
 // `squareOnPhone` crops a wide video with its subject in the middle to a square on phones, so the subject reads larger
+// Social posts shown one by one, like on Instagram: the cover first, then the other slides with the arrows
+// (or a swipe on a phone). Posts go two per row, the second lower, so the page keeps the staggered rhythm.
+type CarouselPost = { title: string; slides: { src: string; alt: string }[] }
+function CarouselRows({ posts }: { posts: CarouselPost[] }) {
+  const rows: CarouselPost[][] = []
+  for (let i = 0; i < posts.length; i += 2) rows.push(posts.slice(i, i + 2))
+  return (
+    <div className="outcome-rows carousel-rows">
+      {rows.map((row, r) => (
+        <div className="orow" key={r}>
+          {row.length === 1 ? (
+            <Carousel post={row[0]} style={{ '--start': 3, '--span': 3 } as React.CSSProperties} />
+          ) : (
+            row.map((post, k) => (
+              <Carousel
+                key={post.title}
+                post={post}
+                shifted={k === (r % 2 === 0 ? 1 : 0)}
+                style={{ '--start': k === 0 ? 1 : 5, '--span': 3 } as React.CSSProperties}
+              />
+            ))
+          )}
+        </div>
+      ))}
+    </div>
+  )
+}
+function Carousel({ post, shifted = false, style }: { post: CarouselPost; shifted?: boolean; style?: React.CSSProperties }) {
+  const track = useRef<HTMLDivElement>(null)
+  const [index, setIndex] = useState(0)
+  const count = post.slides.length
+  const go = (to: number) => {
+    const el = track.current
+    if (!el) return
+    const next = Math.max(0, Math.min(count - 1, to))
+    el.scrollTo({ left: next * el.clientWidth, behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
+  }
+  return (
+    <figure
+      className={`orow__item carousel ${shifted ? 'is-shifted' : ''}`}
+      style={style}
+      role="group"
+      aria-roledescription="carousel"
+      aria-label={post.title}
+    >
+      <div className="carousel__frame">
+        <div
+          className="carousel__track"
+          ref={track}
+          tabIndex={count > 1 ? 0 : undefined}
+          onScroll={event => setIndex(Math.round(event.currentTarget.scrollLeft / event.currentTarget.clientWidth))}
+          onKeyDown={event => {
+            if (event.key === 'ArrowRight') { event.preventDefault(); go(index + 1) }
+            if (event.key === 'ArrowLeft') { event.preventDefault(); go(index - 1) }
+          }}
+        >
+          {post.slides.map((slide, k) => (
+            <img
+              key={slide.src}
+              src={asset(slide.src)}
+              alt={slide.alt}
+              aria-hidden={k !== index}
+              loading={k === 0 ? undefined : 'lazy'}
+              draggable={false}
+            />
+          ))}
+        </div>
+        {count > 1 && (
+          <>
+            <button type="button" className="carousel__btn carousel__btn--prev" onClick={() => go(index - 1)} disabled={index === 0} aria-label="Previous slide">
+              <Arrow className="is-flipped" />
+            </button>
+            <button type="button" className="carousel__btn carousel__btn--next" onClick={() => go(index + 1)} disabled={index === count - 1} aria-label="Next slide">
+              <Arrow />
+            </button>
+          </>
+        )}
+      </div>
+      <figcaption className="carousel__caption">
+        {count > 1 && (
+          <span className="carousel__dots" aria-label={`Slide ${index + 1} of ${count}`}>
+            {post.slides.map((slide, k) => <i key={slide.src} className={k === index ? 'is-active' : ''} />)}
+          </span>
+        )}
+      </figcaption>
+    </figure>
+  )
+}
+
 type OutcomePic = { src?: string; alt?: string; caption: string; tall?: boolean; pair?: boolean; full?: boolean; span?: number; squareOnPhone?: boolean; phoneSrc?: string; phonePoster?: string; poster?: string; autoPlay?: boolean; controls?: boolean; crop?: readonly number[] }
 function OutcomeRows({ items, turn = 0 }: { items: OutcomePic[]; turn?: number }) {
   type Cell = OutcomePic & { start: number; span: number; shift?: boolean }
@@ -1165,6 +1341,7 @@ function ProjectCase({ project }: { project: (typeof caseStudies)[number] }) {
   type Pic = { src: string; alt: string }
   const media = project as {
     cover?: Pic & { focus?: string; crop?: readonly number[]; poster?: string; loopSilently?: boolean; whole?: boolean }
+    carousels?: { title: string; slides: Pic[] }[]
     outcome?: (Pic & { tall?: boolean; pair?: boolean; crop?: readonly number[]; poster?: string; autoPlay?: boolean; controls?: boolean })[]
     deep?: {
       context?: Pic
@@ -1182,7 +1359,7 @@ function ProjectCase({ project }: { project: (typeof caseStudies)[number] }) {
   }
   const deep = media.deep
   // projects without the optional deep dive (no research material shown)
-  const noDeepDive = ['crossing-kyiv', 'a-drop-of-corruption', 'brera-district', 'pasticceria-900', 'gi-group'].includes(project.slug)
+  const noDeepDive = ['crossing-kyiv', 'a-drop-of-corruption', 'brera-district', 'pasticceria-900', 'gi-group', 'epassi'].includes(project.slug)
   const [deepView, setDeepView] = useState(false)
   const projectIndex = projects.findIndex(item => item.slug === project.slug)
   const nextProject = projects[(projectIndex + 1) % projects.length]
@@ -1427,7 +1604,7 @@ function ProjectCase({ project }: { project: (typeof caseStudies)[number] }) {
           <div className={`outcome-gallery outcome-gallery--${project.slug} reveal`}>
             <span className="outcome-gallery__number">03</span>
             <h2><Lines text={project.summary} /></h2>
-            <OutcomeRows
+            {media.carousels ? <CarouselRows posts={media.carousels} /> : <OutcomeRows
               items={
                 media.outcome
                   ? media.outcome.map(({ src, alt, tall, pair, crop, poster, autoPlay, controls }) => ({ src, alt, tall, pair, crop, poster, autoPlay, controls, caption: alt }))
@@ -1438,7 +1615,7 @@ function ProjectCase({ project }: { project: (typeof caseStudies)[number] }) {
                         ...['01', '02', '03'].map(n => ({ caption: `${project.title}: outcome detail ${n}` })),
                       ]
               }
-            />
+            />}
             {'website' in project && project.website && (
               <a className="reading-action site-link" href={project.website} target="_blank" rel="noopener noreferrer">
                 <span>

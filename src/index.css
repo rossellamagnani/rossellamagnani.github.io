@@ -1883,3 +1883,41 @@ figure.placeholder.hero__media.is-cropped .placeholder__surface { aspect-ratio: 
 
 /* Sovrapposizioni, design translation: the "Scroll sideways" hint goes under the text, not on top of it */
 .process__head p.process__hint { grid-row: 3; margin-top: 12px; }
+
+/* ------------------------------------------------------------------
+   Social post carousels (see CarouselRows): the cover first, the other slides with the arrows or a swipe
+------------------------------------------------------------------- */
+.carousel { margin: 0; }
+.carousel__frame { position: relative; width: min(100%, calc((100svh - 160px) * 4 / 5)); margin-inline: auto; }
+.carousel__track {
+  display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+  aspect-ratio: 4 / 5; scrollbar-width: none; background: #ebe9e4;
+}
+.carousel__track::-webkit-scrollbar { display: none; }
+.carousel__track:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.carousel__track > img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start; display: block; user-select: none; }
+.carousel__btn {
+  position: absolute; top: 50%; translate: 0 -50%; display: grid; place-items: center;
+  width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%;
+  background: rgba(255, 255, 255, .92); color: #111; cursor: pointer;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, .18); transition: opacity .2s;
+}
+.carousel__btn .arrow { width: 18px; height: 18px; }
+.carousel__btn .arrow.is-flipped { transform: rotate(180deg); }
+.carousel__btn--prev { left: 12px; }
+.carousel__btn--next { right: 12px; }
+.carousel__btn:disabled { opacity: 0; pointer-events: none; }
+.carousel__btn:focus-visible { outline: 2px solid #111; outline-offset: 2px; }
+@media (hover: hover) {
+  .carousel__btn:not(:disabled) { opacity: 0; }
+  .carousel__frame:hover .carousel__btn:not(:disabled),
+  .carousel__btn:not(:disabled):focus-visible { opacity: 1; }
+}
+.carousel__caption {
+  display: flex; justify-content: flex-end; align-items: center; gap: 12px;
+  width: min(100%, calc((100svh - 160px) * 4 / 5)); margin: 12px auto 0;
+  font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #6b6a66;
+}
+.carousel__dots { display: flex; gap: 6px; flex: none; }
+.carousel__dots i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .3; transition: opacity .2s; }
+.carousel__dots i.is-active { opacity: 1; }
