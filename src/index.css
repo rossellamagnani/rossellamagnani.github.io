@@ -1921,3 +1921,5 @@ figure.placeholder.hero__media.is-cropped .placeholder__surface { aspect-ratio: 
 .carousel__dots { display: flex; gap: 6px; flex: none; }
 .carousel__dots i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .3; transition: opacity .2s; }
 .carousel__dots i.is-active { opacity: 1; }
+.outcome-rows + .carousel-rows { margin-top: min(18vw, 260px); }
+@media (max-width: 760px), (max-width: 1024px) and (orientation: portrait) { .outcome-rows + .carousel-rows { margin-top: 8px; } }
