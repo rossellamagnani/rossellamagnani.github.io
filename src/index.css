@@ -1987,3 +1987,14 @@ figure.placeholder.hero__media.is-cropped .placeholder__surface { aspect-ratio: 
 .expanded-research { --ink: #161616; --muted: #6b6a66; --line: rgba(22, 22, 22, .16); --accent: #161616; background: transparent; color: var(--ink); }
 .is-deep .expanded-research { animation: none; }
 .expanded-research .placeholder__surface { background-color: #e8e8e6; background-image: none; }
+
+/* The interactive plan reads as one framed object, with a hint on top, so it is clear where it starts and ends */
+.teca-plan__hint { grid-column: 1 / -1; margin: 0 0 20px; color: var(--muted); font-family: var(--font-label); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+@media (max-width: 760px), (max-width: 1024px) and (orientation: portrait) {
+  .teca-plan { background: #f2f1ee; padding: 20px 16px 24px; }
+  .teca-plan__legend { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .teca-plan__station { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); min-height: 0; }
+  .teca-plan__station strong { font-size: 20px; }
+}
+.teca-plan__dot { background: #fff; color: #161616; border-color: #161616; }
+.teca-plan__dot.is-current { background: #61242D; color: #fff; border-color: #61242D; }
