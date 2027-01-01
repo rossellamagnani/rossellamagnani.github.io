@@ -36,8 +36,8 @@ const asset = <T extends string | undefined>(src: T): T =>
 
 const BALLERETTE_BOXES = [
   { src: '/projects/ballerette/box-yellow.jpg', alt: 'Mockup: yellow ballet flats in an orange box, beside a lid with lilac and orange stripes and the monogram label.' },
-  { src: '/projects/ballerette/box-green.jpg', alt: 'Mockup: olive green flats in a light blue box, beside a lid with an orange and light blue check pattern.' },
-  { src: '/projects/ballerette/box-purple.jpg', alt: 'Mockup: purple suede flats in a blue box with pink tissue paper, beside a lid with pink dots on blue.' },
+  { src: '/projects/ballerette/box-green.jpg', alt: 'Mockup: olive green flats in a light blue box with orange tissue paper, beside a lid with an orange and light blue check pattern and the monogram label.' },
+  { src: '/projects/ballerette/box-purple.jpg', alt: 'Mockup: purple suede flats in a blue box with pink tissue paper, beside a lid with pink dots and ovals on blue and the monogram label.' },
   { src: '/projects/ballerette/box-red.jpg', alt: 'Mockup: red patent Mary Janes in a green box, beside a lid with a green and light blue wave pattern.' },
   { src: '/projects/ballerette/box-brown.jpg', alt: 'Mockup: brown suede flats in a burgundy box, beside a lid with burgundy and lilac stripes and bands of green and yellow checks.' },
 ]
@@ -499,6 +499,7 @@ const caseStudies = [
       ...BALLERETTE_BOXES.map(box => ({ ...box, strip: true })),
       { src: '/projects/ballerette/socks-tube.jpg', alt: 'Mockup: a tube with green and lilac stripes for light blue lace socks, with the monogram on the lid.', duo: true },
       { src: '/projects/ballerette/insoles.jpg', alt: 'Mockup: leather insoles with the embossed ballerette logo.', duo: true },
+      { src: '/projects/ballerette/shop.jpg', alt: "Mockup: a shop front with a dark arched frame, the ballerette logo on the glass and the headline 'Rome wasn't built in heels'.", solo: true, side: 0 },
       { src: '/projects/ballerette/bench.jpg', alt: "Mockup: a lilac bench in front of an orange wall with the ballerette logo, 'Next time wear the flats'.", duo: true },
       { src: '/projects/ballerette/dog-toys.jpg', alt: 'Mockup: dog toy bones in the colours of the palette, printed with the monogram.', duo: true },
     ],
@@ -1183,7 +1184,7 @@ function OutcomeRows({ items, turn = 0 }: { items: OutcomePic[]; turn?: number }
       i += n
     } else if (a.solo) {
       // one picture as wide as each picture of a duo, placed centre, left or right in turn
-      rows.push([{ ...a, start: 0, span: 0, side: wideTurn++ % 3 }])
+      rows.push([{ ...a, start: 0, span: 0, side: a.side ?? wideTurn++ % 3 }])
       i += 1
     } else if (a.duo && b) {
       // two pictures almost touching, the pair placed centre, left or right in turn with the landscape pictures
@@ -1507,7 +1508,7 @@ function ProjectCase({ project }: { project: (typeof caseStudies)[number] }) {
     cover?: Pic & { phoneSrc?: string; focus?: string; crop?: readonly number[]; poster?: string; loopSilently?: boolean; whole?: boolean }
     carousels?: { title: string; slides: Pic[] }[]
     logos?: { src: string; alt: string; label: string; size: string }[]
-    outcome?: (Pic & { tall?: boolean; pair?: boolean; crop?: readonly number[]; poster?: string; autoPlay?: boolean; controls?: boolean; strip?: boolean; duo?: boolean; solo?: boolean; cycle?: { src: string; alt: string }[]; offset?: number })[]
+    outcome?: (Pic & { tall?: boolean; pair?: boolean; crop?: readonly number[]; poster?: string; autoPlay?: boolean; controls?: boolean; strip?: boolean; duo?: boolean; solo?: boolean; side?: number; cycle?: { src: string; alt: string }[]; offset?: number })[]
     deep?: {
       context?: Pic
       framework?: Pic
@@ -1779,7 +1780,7 @@ function ProjectCase({ project }: { project: (typeof caseStudies)[number] }) {
             ) : <OutcomeRows
               items={
                 media.outcome
-                  ? media.outcome.map(({ src, alt, tall, pair, crop, poster, autoPlay, controls, strip, duo, solo, cycle, offset }) => ({ src, alt, tall, pair, crop, poster, autoPlay, controls, strip, duo, solo, cycle, offset, caption: alt ?? '' }))
+                  ? media.outcome.map(({ src, alt, tall, pair, crop, poster, autoPlay, controls, strip, duo, solo, side, cycle, offset }) => ({ src, alt, tall, pair, crop, poster, autoPlay, controls, strip, duo, solo, side, cycle, offset, caption: alt ?? '' }))
                   : project.slug === 'a-drop-of-corruption'
                     ? [{ caption: `${project.title}: video` }]
                     : [
