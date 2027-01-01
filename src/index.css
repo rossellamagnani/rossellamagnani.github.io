@@ -1964,3 +1964,19 @@ figure.placeholder.hero__media.is-cropped .placeholder__surface { aspect-ratio: 
 @media (prefers-reduced-motion: reduce) { .cycle-slot > img { transition: none; } }
 .orow .cycle-slot { width: min(100%, calc((100svh - 120px) * 0.75)) !important; justify-self: center; }
 @media (max-width: 760px), (max-width: 1024px) and (orientation: portrait) { .orow .cycle-slot { width: 100% !important; } }
+
+/* Two pictures almost touching (OutcomeRows `duo`), each as wide as three of the seven columns,
+   the pair placed in the centre, on the left or on the right */
+.orow--duo { display: flex; gap: 4px; }
+.orow--duo-centre { justify-content: center; }
+.orow--duo-left { justify-content: flex-start; }
+.orow--duo-right { justify-content: flex-end; }
+.orow.orow--duo > .orow__item { width: calc((100% - 48px) * 3 / 7 + 16px) !important; flex: none; }
+.orow--duo .placeholder__surface:has(> img, > video) { width: 100% !important; }
+.orow--duo .placeholder__surface > img, .orow--duo .placeholder__surface > video { width: 100% !important; max-height: none !important; }
+/* the five boxes: almost touching too */
+.orow--strip { column-gap: 4px; }
+@media (max-width: 760px), (max-width: 1024px) and (orientation: portrait) {
+  .orow--duo { flex-direction: column; gap: 8px; }
+  .orow.orow--duo > .orow__item { width: 100% !important; }
+}
