@@ -34,6 +34,14 @@ const link = (path: string) => BASE + path.replace(/^\//, '')
 const asset = <T extends string | undefined>(src: T): T =>
   (src && src.startsWith('/') && !src.startsWith('//') && !src.startsWith(BASE) ? BASE + src.slice(1) : src) as T
 
+const BALLERETTE_BOXES = [
+  { src: '/projects/ballerette/box-yellow.jpg', alt: 'Mockup: yellow ballet flats in an orange box, beside a lid with lilac and orange stripes and the monogram label.' },
+  { src: '/projects/ballerette/box-green.jpg', alt: 'Mockup: olive green flats in a light blue box, beside a lid with an orange and light blue check pattern.' },
+  { src: '/projects/ballerette/box-purple.jpg', alt: 'Mockup: purple suede flats in a blue box with pink tissue paper, beside a lid with pink dots on blue.' },
+  { src: '/projects/ballerette/box-red.jpg', alt: 'Mockup: red patent Mary Janes in a green box, beside a lid with a green and light blue wave pattern.' },
+  { src: '/projects/ballerette/box-brown.jpg', alt: 'Mockup: brown suede flats in a burgundy box, beside a lid with burgundy and lilac stripes and bands of green and yellow checks.' },
+]
+
 // One arrow for the whole site, drawn with straight lines so it looks the same on every system
 // (the → character takes the shape of each font, with curved strokes in Helvetica Neue)
 function Arrow({ direction = 'right', className = '' }: { direction?: 'right' | 'down' | 'up-right'; className?: string }) {
@@ -486,13 +494,10 @@ const caseStudies = [
       { src: '/projects/ballerette/poster-chair.jpg', alt: 'Mockup: a poster with legs in lace tights and purple suede flats standing on a cane chair, with the ballerette logo.' },
       { src: '/projects/ballerette/bus-shelter.jpg', alt: "Mockup: a bus shelter poster at Borough Station, legs in red Mary Janes over a yellow armchair, 'Sofa, so good'." },
       { src: '/projects/ballerette/piccadilly-billboard.jpg', alt: "Mockup: a curved billboard at Piccadilly Circus, a dachshund sniffing a pair of turquoise flats on a table, 'The toughest critic in London'." },
-      { src: '/media/ballerette-stopmotion.mp4', poster: '/media/ballerette-stopmotion.jpg', alt: 'Stop motion video: coloured sheets with the patterns of the identity follow one another under the ballerette logo.', autoPlay: true, controls: false },
+      { src: '/media/ballerette-stopmotion.mp4', poster: '/media/ballerette-stopmotion.jpg', alt: 'Stop motion video: coloured sheets with the patterns of the identity follow one another under the ballerette logo.', autoPlay: true, controls: false, pair: true },
       { src: '/projects/ballerette/magazine.jpg', alt: 'Mockup: a magazine spread with six pairs of flats and Mary Janes worn with coloured socks, and the ballerette logo.' },
-      { src: '/projects/ballerette/box-yellow.jpg', alt: 'Mockup: yellow ballet flats in an orange box, beside a lid with lilac and orange stripes and the monogram label.', strip: true },
-      { src: '/projects/ballerette/box-green.jpg', alt: 'Mockup: olive green flats in a light blue box, beside a lid with an orange and light blue check pattern.', strip: true },
-      { src: '/projects/ballerette/box-purple.jpg', alt: 'Mockup: purple suede flats in a blue box with pink tissue paper, beside a lid with pink dots on blue.', strip: true },
-      { src: '/projects/ballerette/box-red.jpg', alt: 'Mockup: red patent Mary Janes in a green box, beside a lid with a green and light blue wave pattern.', strip: true },
-      { src: '/projects/ballerette/box-brown.jpg', alt: 'Mockup: brown suede flats in a burgundy box, beside a lid with burgundy and lilac stripes and bands of green and yellow checks.', strip: true },
+      { cycle: BALLERETTE_BOXES, offset: 0, pair: true },
+      { cycle: BALLERETTE_BOXES, offset: 2 },
       { src: '/projects/ballerette/bench.jpg', alt: "Mockup: a lilac bench in front of an orange wall with the ballerette logo, 'Next time wear the flats'.", pair: true },
       { src: '/projects/ballerette/socks-tube.jpg', alt: 'Mockup: a tube with green and lilac stripes for light blue lace socks, with the monogram on the lid.' },
       { src: '/projects/ballerette/insoles.jpg', alt: 'Mockup: leather insoles with the embossed ballerette logo.', pair: true },
@@ -1131,7 +1136,36 @@ function Carousel({ post, shifted = false, style }: { post: CarouselPost; shifte
   )
 }
 
-type OutcomePic = { src?: string; alt?: string; caption: string; tall?: boolean; pair?: boolean; full?: boolean; span?: number; squareOnPhone?: boolean; phoneSrc?: string; phonePoster?: string; poster?: string; autoPlay?: boolean; controls?: boolean; crop?: readonly number[]; strip?: boolean }
+// A set of pictures that follow one another with a cross-fade, like a short video. Two slots with the
+// same pictures and different `offset`s never show the same picture at once: they share one clock,
+// the second slot changes half a step after the first, and its offset keeps it at least one picture away.
+const CYCLE_STEP = 2600
+function CycleSlot({ pics, offset, style }: { pics: readonly { src: string; alt: string }[]; offset: number; style: React.CSSProperties }) {
+  const lag = offset ? CYCLE_STEP / 2 : 0
+  const at = () => (Math.floor((Date.now() + lag) / CYCLE_STEP) + offset) % pics.length
+  const [active, setActive] = useState(at)
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const id = window.setInterval(() => setActive(at()), 200)
+    return () => window.clearInterval(id)
+  }, [])
+  return (
+    <figure className="orow__item cycle-slot" style={style}>
+      {pics.map((pic, i) => (
+        <img
+          key={pic.src}
+          src={asset(pic.src)}
+          alt={i === active ? pic.alt : ''}
+          aria-hidden={i !== active}
+          loading="lazy"
+          className={i === active ? 'is-active' : ''}
+        />
+      ))}
+    </figure>
+  )
+}
+
+type OutcomePic = { src?: string; alt?: string; caption: string; tall?: boolean; pair?: boolean; full?: boolean; span?: number; squareOnPhone?: boolean; phoneSrc?: string; phonePoster?: string; poster?: string; autoPlay?: boolean; controls?: boolean; crop?: readonly number[]; strip?: boolean; cycle?: readonly { src: string; alt: string }[]; offset?: number }
 function OutcomeRows({ items, turn = 0 }: { items: OutcomePic[]; turn?: number }) {
   type Cell = OutcomePic & { start: number; span: number; shift?: boolean }
   const rows: Cell[][] = []
@@ -1187,7 +1221,14 @@ function OutcomeRows({ items, turn = 0 }: { items: OutcomePic[]; turn?: number }
     <div className="outcome-rows">
       {rows.map((row, r) => (
         <div className={`orow ${row[0].strip ? 'orow--strip' : ''}`} key={r} style={row[0].strip ? ({ '--n': row.length } as React.CSSProperties) : undefined}>
-          {row.map(cell => (
+          {row.map(cell => cell.cycle ? (
+            <CycleSlot
+              key={`${r}-${cell.start}`}
+              pics={cell.cycle}
+              offset={cell.offset ?? 0}
+              style={{ '--start': cell.start, '--span': cell.span } as React.CSSProperties}
+            />
+          ) : (
             <Placeholder
               key={cell.src ?? `${r}-${cell.start}`}
               className={`orow__item ${cell.shift ? 'is-shifted' : ''} ${cell.tall ? 'is-tall' : ''} ${cell.crop ? 'is-cropped' : ''} ${cell.squareOnPhone ? 'is-square-phone' : ''}`}
@@ -1454,7 +1495,7 @@ function ProjectCase({ project }: { project: (typeof caseStudies)[number] }) {
     cover?: Pic & { phoneSrc?: string; focus?: string; crop?: readonly number[]; poster?: string; loopSilently?: boolean; whole?: boolean }
     carousels?: { title: string; slides: Pic[] }[]
     logos?: { src: string; alt: string; label: string; size: string }[]
-    outcome?: (Pic & { tall?: boolean; pair?: boolean; crop?: readonly number[]; poster?: string; autoPlay?: boolean; controls?: boolean; strip?: boolean })[]
+    outcome?: (Pic & { tall?: boolean; pair?: boolean; crop?: readonly number[]; poster?: string; autoPlay?: boolean; controls?: boolean; strip?: boolean; cycle?: { src: string; alt: string }[]; offset?: number })[]
     deep?: {
       context?: Pic
       framework?: Pic
@@ -1726,7 +1767,7 @@ function ProjectCase({ project }: { project: (typeof caseStudies)[number] }) {
             ) : <OutcomeRows
               items={
                 media.outcome
-                  ? media.outcome.map(({ src, alt, tall, pair, crop, poster, autoPlay, controls, strip }) => ({ src, alt, tall, pair, crop, poster, autoPlay, controls, strip, caption: alt }))
+                  ? media.outcome.map(({ src, alt, tall, pair, crop, poster, autoPlay, controls, strip, cycle, offset }) => ({ src, alt, tall, pair, crop, poster, autoPlay, controls, strip, cycle, offset, caption: alt ?? '' }))
                   : project.slug === 'a-drop-of-corruption'
                     ? [{ caption: `${project.title}: video` }]
                     : [

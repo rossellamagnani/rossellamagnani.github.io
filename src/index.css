@@ -1928,7 +1928,7 @@ figure.placeholder.hero__media.is-cropped .placeholder__surface { aspect-ratio: 
 
 /* Logo variants: one logo at a time in the middle, a line with three dots below to switch */
 .logo-switcher { margin-top: clamp(40px, 5vw, 72px); display: flex; flex-direction: column; align-items: center; }
-.logo-switcher__stage { position: relative; width: min(100%, 760px); height: clamp(200px, 26vw, 360px); }
+.logo-switcher__stage { position: relative; width: min(100%, 520px); height: clamp(150px, 17vw, 240px); }
 .logo-switcher__logo {
   position: absolute; inset: 0; margin: auto; max-width: 100%; width: auto; object-fit: contain;
   opacity: 0; transition: opacity 0.4s ease;
@@ -1956,3 +1956,11 @@ figure.placeholder.hero__media.is-cropped .placeholder__surface { aspect-ratio: 
 .logo-switcher__dot:last-child .logo-switcher__label { left: auto; right: 0; transform: none; }
 .logo-switcher__dot.is-active .logo-switcher__label { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .logo-switcher__logo, .logo-switcher__label { transition: none; } }
+
+/* Pictures that follow one another with a cross-fade (see CycleSlot) */
+.cycle-slot { position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: #e8e8e6; }
+.cycle-slot > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.7s ease; }
+.cycle-slot > img.is-active { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .cycle-slot > img { transition: none; } }
+.orow .cycle-slot { width: min(100%, calc((100svh - 120px) * 0.75)) !important; justify-self: center; }
+@media (max-width: 760px), (max-width: 1024px) and (orientation: portrait) { .orow .cycle-slot { width: 100% !important; } }
