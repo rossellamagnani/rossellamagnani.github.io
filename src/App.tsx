@@ -51,7 +51,7 @@ const projects: { title: string; type: string; slug: string; lang?: 'it'; image:
   { title: 'Gi Group Italy', type: 'BRAND IDENTITY · CAMPAIGNS', slug: 'gi-group', image: '/projects/gi-group/lobby-poster.jpg', focus: '62% 50%' },
   { title: 'Marco Magnani Art', type: 'BRAND IDENTITY · ART DIRECTION', slug: 'marco-magnani-art', image: '/media/6eb7ffe7a5.jpg' },
   { title: 'Pasticceria 900', type: 'PACKAGING · VISUAL DESIGN', slug: 'pasticceria-900', image: '/projects/pasticceria-900/stacked.jpg' },
-  { title: 'Ballerette', type: 'BRAND IDENTITY · PACKAGING', slug: 'ballerette', image: '/projects/ballerette/bench.jpg', focus: '50% 60%' },
+  { title: 'Ballerette', type: 'BRAND IDENTITY · PACKAGING', slug: 'ballerette', image: '/projects/ballerette/underground-poster.jpg', focus: '35% 50%' },
   { title: 'Epassi Italia', type: 'BRAND TRANSITION · SOCIAL MEDIA', slug: 'epassi', image: '/projects/epassi/cover.jpg', focus: '50% 50%' },
   { title: 'Sovrapposizioni', type: 'EXHIBITION DESIGN · AI', slug: 'sovrapposizioni', lang: 'it', image: '/media/141ddc64b5.jpg' },
   { title: 'Crossing Kyiv', type: 'EDITORIAL DESIGN · CULTURAL PROJECT', slug: 'crossing-kyiv', image: '/media/80b5605660.jpg', crop: { x: 30.2, y: 47.8, zoom: 1.65 } },
@@ -473,22 +473,22 @@ const caseStudies = [
     processTitle: '',
     processDescription: '',
     cover: {
-      src: '/projects/ballerette/piccadilly-billboard.jpg',
-      alt: "Mockup: a curved billboard at Piccadilly Circus, a dachshund sniffing a pair of turquoise flats on a table, 'The toughest critic in London'.",
+      src: '/projects/ballerette/underground-poster.jpg',
+      alt: 'Mockup: a poster at Piccadilly Circus Underground station, a red ballet flat over light blue lace tights, with the ballerette logo.',
       whole: true,
     },
     outcome: [
+      { src: '/projects/ballerette/poster-chair.jpg', alt: 'Mockup: a poster with legs in lace tights and purple suede flats standing on a cane chair, with the ballerette logo.' },
+      { src: '/projects/ballerette/bus-shelter.jpg', alt: "Mockup: a bus shelter poster at Borough Station, legs in red Mary Janes over a yellow armchair, 'Sofa, so good'." },
+      { src: '/projects/ballerette/piccadilly-billboard.jpg', alt: "Mockup: a curved billboard at Piccadilly Circus, a dachshund sniffing a pair of turquoise flats on a table, 'The toughest critic in London'." },
       { src: '/media/ballerette-stopmotion.mp4', poster: '/media/ballerette-stopmotion.jpg', alt: 'Stop motion video: coloured sheets with the patterns of the identity follow one another under the ballerette logo.', autoPlay: true, controls: false },
-      { src: '/projects/ballerette/bus-shelter.jpg', alt: "Mockup: a bus shelter poster at Borough Station, legs in red Mary Janes over a yellow armchair, 'Sofa, so good'.", tall: true },
-      { src: '/projects/ballerette/underground-poster.jpg', alt: 'Mockup: a poster at Piccadilly Circus Underground station, a red ballet flat over light blue lace tights, with the ballerette logo.', tall: true },
-      { src: '/projects/ballerette/bench.jpg', alt: "Mockup: a lilac bench in front of an orange wall with the ballerette logo, 'Next time wear the flats'.", tall: true },
-      { src: '/projects/ballerette/poster-chair.jpg', alt: 'Mockup: a poster with legs in lace tights and purple suede flats standing on a cane chair, with the ballerette logo.', pair: true },
       { src: '/projects/ballerette/magazine.jpg', alt: 'Mockup: a magazine spread with six pairs of flats and Mary Janes worn with coloured socks, and the ballerette logo.' },
-      { src: '/projects/ballerette/box-yellow.jpg', alt: 'Mockup: yellow ballet flats in an orange box, beside a lid with lilac and orange stripes and the monogram label.', pair: true },
-      { src: '/projects/ballerette/box-green.jpg', alt: 'Mockup: olive green flats in a light blue box, beside a lid with an orange and light blue check pattern.' },
-      { src: '/projects/ballerette/box-purple.jpg', alt: 'Mockup: purple suede flats in a blue box with pink tissue paper, beside a lid with pink dots on blue.', pair: true },
-      { src: '/projects/ballerette/box-red.jpg', alt: 'Mockup: red patent Mary Janes in a green box, beside a lid with a green and light blue wave pattern.' },
-      { src: '/projects/ballerette/box-brown.jpg', alt: 'Mockup: brown suede flats in a burgundy box, beside a lid with burgundy and lilac stripes and bands of green and yellow checks.', pair: true },
+      { src: '/projects/ballerette/box-yellow.jpg', alt: 'Mockup: yellow ballet flats in an orange box, beside a lid with lilac and orange stripes and the monogram label.', strip: true },
+      { src: '/projects/ballerette/box-green.jpg', alt: 'Mockup: olive green flats in a light blue box, beside a lid with an orange and light blue check pattern.', strip: true },
+      { src: '/projects/ballerette/box-purple.jpg', alt: 'Mockup: purple suede flats in a blue box with pink tissue paper, beside a lid with pink dots on blue.', strip: true },
+      { src: '/projects/ballerette/box-red.jpg', alt: 'Mockup: red patent Mary Janes in a green box, beside a lid with a green and light blue wave pattern.', strip: true },
+      { src: '/projects/ballerette/box-brown.jpg', alt: 'Mockup: brown suede flats in a burgundy box, beside a lid with burgundy and lilac stripes and bands of green and yellow checks.', strip: true },
+      { src: '/projects/ballerette/bench.jpg', alt: "Mockup: a lilac bench in front of an orange wall with the ballerette logo, 'Next time wear the flats'.", pair: true },
       { src: '/projects/ballerette/socks-tube.jpg', alt: 'Mockup: a tube with green and lilac stripes for light blue lace socks, with the monogram on the lid.' },
       { src: '/projects/ballerette/insoles.jpg', alt: 'Mockup: leather insoles with the embossed ballerette logo.', pair: true },
       { src: '/projects/ballerette/dog-toys.jpg', alt: 'Mockup: dog toy bones in the colours of the palette, printed with the monogram.' },
@@ -1001,6 +1001,7 @@ function ImageWall({
 // `full` spreads a very wide picture (a score, a panorama) across all seven columns
 // `span` sets a wider landscape picture by hand: it ends on the last column
 // `pair` puts this picture and the next one side by side, 3 columns each
+// `strip` puts a run of pictures all side by side across the full width, in equal columns
 // `squareOnPhone` crops a wide video with its subject in the middle to a square on phones, so the subject reads larger
 // Social posts shown one by one, like on Instagram: the cover first, then the other slides with the arrows
 // (or a swipe on a phone). Posts go two per row, the second lower, so the page keeps the staggered rhythm.
@@ -1091,7 +1092,7 @@ function Carousel({ post, shifted = false, style }: { post: CarouselPost; shifte
   )
 }
 
-type OutcomePic = { src?: string; alt?: string; caption: string; tall?: boolean; pair?: boolean; full?: boolean; span?: number; squareOnPhone?: boolean; phoneSrc?: string; phonePoster?: string; poster?: string; autoPlay?: boolean; controls?: boolean; crop?: readonly number[] }
+type OutcomePic = { src?: string; alt?: string; caption: string; tall?: boolean; pair?: boolean; full?: boolean; span?: number; squareOnPhone?: boolean; phoneSrc?: string; phonePoster?: string; poster?: string; autoPlay?: boolean; controls?: boolean; crop?: readonly number[]; strip?: boolean }
 function OutcomeRows({ items, turn = 0 }: { items: OutcomePic[]; turn?: number }) {
   type Cell = OutcomePic & { start: number; span: number; shift?: boolean }
   const rows: Cell[][] = []
@@ -1102,7 +1103,13 @@ function OutcomeRows({ items, turn = 0 }: { items: OutcomePic[]; turn?: number }
   while (i < items.length) {
     const a = items[i]
     const b = items[i + 1]
-    if (a.full) {
+    if (a.strip) {
+      // a run of pictures all side by side across the full width, equal columns
+      let n = 0
+      while (items[i + n]?.strip) n += 1
+      rows.push(items.slice(i, i + n).map(item => ({ ...item, start: 0, span: 0 })))
+      i += n
+    } else if (a.full) {
       rows.push([{ ...a, start: 1, span: 7 }])
       i += 1
     } else if (a.pair && b) {
@@ -1140,7 +1147,7 @@ function OutcomeRows({ items, turn = 0 }: { items: OutcomePic[]; turn?: number }
   return (
     <div className="outcome-rows">
       {rows.map((row, r) => (
-        <div className="orow" key={r}>
+        <div className={`orow ${row[0].strip ? 'orow--strip' : ''}`} key={r} style={row[0].strip ? ({ '--n': row.length } as React.CSSProperties) : undefined}>
           {row.map(cell => (
             <Placeholder
               key={cell.src ?? `${r}-${cell.start}`}
@@ -1407,7 +1414,7 @@ function ProjectCase({ project }: { project: (typeof caseStudies)[number] }) {
   const media = project as {
     cover?: Pic & { phoneSrc?: string; focus?: string; crop?: readonly number[]; poster?: string; loopSilently?: boolean; whole?: boolean }
     carousels?: { title: string; slides: Pic[] }[]
-    outcome?: (Pic & { tall?: boolean; pair?: boolean; crop?: readonly number[]; poster?: string; autoPlay?: boolean; controls?: boolean })[]
+    outcome?: (Pic & { tall?: boolean; pair?: boolean; crop?: readonly number[]; poster?: string; autoPlay?: boolean; controls?: boolean; strip?: boolean })[]
     deep?: {
       context?: Pic
       framework?: Pic
@@ -1678,7 +1685,7 @@ function ProjectCase({ project }: { project: (typeof caseStudies)[number] }) {
             ) : <OutcomeRows
               items={
                 media.outcome
-                  ? media.outcome.map(({ src, alt, tall, pair, crop, poster, autoPlay, controls }) => ({ src, alt, tall, pair, crop, poster, autoPlay, controls, caption: alt }))
+                  ? media.outcome.map(({ src, alt, tall, pair, crop, poster, autoPlay, controls, strip }) => ({ src, alt, tall, pair, crop, poster, autoPlay, controls, strip, caption: alt }))
                   : project.slug === 'a-drop-of-corruption'
                     ? [{ caption: `${project.title}: video` }]
                     : [

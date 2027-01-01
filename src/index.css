@@ -1614,6 +1614,8 @@ main .outcome-gallery--sovrapposizioni .outcome-gallery__grid figure.placeholder
 .outcome-rows { margin-top: clamp(40px, 5vw, 72px); }
 .orow { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); column-gap: 8px; align-items: start; }
 .orow + .orow { margin-top: min(18vw, 260px); }
+.orow--strip { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
+.orow--strip .orow__item { grid-column: auto; }
 .orow__item { grid-column: var(--start) / span var(--span); justify-self: stretch; margin: 0 !important; width: 100% !important; max-width: none !important; }
 .orow__item.is-shifted { margin-top: min(16.7vw, 240px) !important; }
 .orow__item.is-shifted { margin-top: min(16.7vw, 240px); }
