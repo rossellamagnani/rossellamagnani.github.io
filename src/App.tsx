@@ -1858,6 +1858,7 @@ function TecaPlan() {
   const station = TECA_STATIONS[current]
   return (
     <div className="teca-plan reveal">
+      <p className="teca-plan__hint">Interactive plan · Choose a station on the plan or in the list</p>
       <div className="teca-plan__map">
         <svg viewBox={`0 0 ${TECA_PLAN.width} ${TECA_PLAN.height}`} role="img" aria-label="Plan of the redesigned route, from the entrance through seven stations">
           <path d={TECA_PLAN.d} fillRule="evenodd" />
@@ -1889,7 +1890,7 @@ function TecaPlan() {
         ))}
       </ol>
       <div id="teca-station" className="teca-plan__station" aria-live="polite">
-        <span>{String(current + 1).padStart(2, '0')}</span>
+        <span>Station {String(current + 1).padStart(2, '0')} of {String(TECA_STATIONS.length).padStart(2, '0')}</span>
         <strong>{station.name}</strong>
         <p>{station.copy}</p>
       </div>
