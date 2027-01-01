@@ -48,6 +48,7 @@ function Arrow({ direction = 'right', className = '' }: { direction?: 'right' | 
 const projects: { title: string; type: string; slug: string; lang?: 'it'; image: string; video?: string; focus?: string; whole?: boolean; crop?: { x: number; y: number; zoom: number } }[] = [
   { title: 'Oltre la teca di vetro', type: 'EXHIBITION DESIGN · ACCESSIBILITY', slug: 'oltre-la-teca', lang: 'it', image: '/projects/oltre-la-teca/librarian.svg', focus: '62% 50%' },
   { title: "Oltre l'ascolto", type: 'MULTISENSORY DESIGN · ACCESSIBILITY', slug: 'oltre-lascolto', lang: 'it', image: '/media/176474d496.gif' },
+  { title: 'Gi Group Italy', type: 'BRAND IDENTITY · CAMPAIGNS', slug: 'gi-group', image: '/projects/gi-group/sidekick-poster.jpg', focus: '55% 50%' },
   { title: 'Sovrapposizioni', type: 'EXHIBITION DESIGN · AI', slug: 'sovrapposizioni', lang: 'it', image: '/media/141ddc64b5.jpg' },
   { title: 'Marco Magnani Art', type: 'BRAND IDENTITY · ART DIRECTION', slug: 'marco-magnani-art', image: '/media/6eb7ffe7a5.jpg' },
   { title: 'Pasticceria 900', type: 'PACKAGING · VISUAL DESIGN', slug: 'pasticceria-900', image: '/projects/pasticceria-900/stacked.jpg' },
@@ -443,6 +444,45 @@ const caseStudies = [
       { src: '/projects/pasticceria-900/slice.jpg', alt: 'A slice of focaccia with candied fruit and raisins on a plate.' },
       { src: '/projects/pasticceria-900/two-boxes.jpg', alt: 'Mockup: two boxes, one held in the hands showing the text on the back about tradition, craft and quality ingredients.' },
       { src: '/projects/pasticceria-900/box-and-focaccia.jpg', alt: 'Mockup: the closed box with the LA FOCACCIA lettering beside the focaccia on a cake stand.' },
+    ],
+  },
+  {
+    slug: 'gi-group',
+    title: 'Gi Group Italy',
+    lead: 'Your blue sidekick: a new visual identity and tone of voice for Gi Group in Italy.',
+    type: 'Brand identity, campaigns, exhibition design',
+    year: '2026',
+    context: 'Internship at CBA Design Italy · for Gi Group',
+    team: 'Group project, CBA Design Italy team',
+    role: 'Applying the new identity across print, out-of-home, event and presentation materials',
+    tools: 'Illustrator, InDesign, Photoshop',
+    shortTitle: 'An expert, approachable and reliable partner, in every touchpoint.',
+    shortCopy:
+      "The goal was to focus Gi Group's positioning in the Italian market as an expert, approachable and reliable partner for candidates and clients, through a new visual identity and tone of voice. During my internship at CBA Design Italy I worked with the agency team on how the identity comes to life, from stationery and presentations to posters, offices, job fairs and the campaigns of the special projects.",
+    summary: 'One blue voice, from the office wall to the job fair.',
+    quickSteps: [
+      ['01 / Purpose', "Focus Gi Group's positioning in Italy as an expert, approachable and reliable partner for candidates and clients."],
+      ['02 / Method', 'A new visual identity and tone of voice, built around the brand blue and short, direct headlines.'],
+      ['03 / Outcome', 'A system applied to stationery, presentations, offices, branch posters, job fair stands and the campaigns of Training Hub, Women4 and DiscOver.'],
+    ],
+    challenge: '',
+    research: [{ title: '', copy: '' }],
+    insight: '',
+    processTitle: '',
+    processDescription: '',
+    cover: {
+      src: '/projects/gi-group/sidekick-poster.jpg',
+      alt: "A poster reading 'La tua storia è importante' on a blue wall in an office lobby, with people walking past.",
+    },
+    outcome: [
+      { src: '/projects/gi-group/identity-collage.jpg', alt: 'The Gi Group logo on blue, the logos of Training Hub, Women4 and DiscOver, posters and the Women4 pages on a laptop.' },
+      { src: '/projects/gi-group/brand-touchpoints.jpg', alt: 'Posters in an office, a brochure read by two people, the logo on blue and an exhibition stand.' },
+      { src: '/projects/gi-group/stationery.jpg', alt: 'Stationery in the brand blues: business cards, a badge with lanyard, pens, a mug and a notebook.' },
+      { src: '/projects/gi-group/presentation.jpg', alt: 'Pages of a company presentation laid out in a grid, with photographs, numbers and the brand blues.' },
+      { src: '/projects/gi-group/offices.jpg', alt: 'The identity in offices and public spaces: a framed poster in a meeting room, a digital totem in a square and a roll-up banner.' },
+      { src: '/projects/gi-group/job-fair.jpg', alt: "Roll-up banners, flyers, a green bookmark reading 'Siamo al tuo fianco' and a stand at a job fair." },
+      { src: '/projects/gi-group/special-projects-posters.jpg', alt: "Three posters on violet, pink and plum backgrounds: 'Oltre le competenze', 'Oltre il genere' and 'Oltre l'età. Insieme.'" },
+      { src: '/projects/gi-group/branch-posters.jpg', alt: "Branch posters at a bus shelter and on the wall, with the headline 'Il tuo ruolo non racconta tutta la tua storia'." },
     ],
   },
   {
@@ -1131,7 +1171,7 @@ function ProjectCase({ project }: { project: (typeof caseStudies)[number] }) {
   }
   const deep = media.deep
   // projects without the optional deep dive (no research material shown)
-  const noDeepDive = ['crossing-kyiv', 'a-drop-of-corruption', 'brera-district', 'pasticceria-900'].includes(project.slug)
+  const noDeepDive = ['crossing-kyiv', 'a-drop-of-corruption', 'brera-district', 'pasticceria-900', 'gi-group'].includes(project.slug)
   const [deepView, setDeepView] = useState(false)
   const projectIndex = projects.findIndex(item => item.slug === project.slug)
   const nextProject = projects[(projectIndex + 1) % projects.length]
@@ -2360,7 +2400,7 @@ function CaseStudy() {
           </div>
         </section>
 
-        <NextProject project={projects.find(item => item.slug === 'sovrapposizioni')!} />
+        <NextProject project={projects.find(item => item.slug === 'gi-group')!} />
       </article>
 
       <footer className="footer shell">
