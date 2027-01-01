@@ -1982,3 +1982,8 @@ figure.placeholder.hero__media.is-cropped .placeholder__surface { aspect-ratio: 
 }
 /* on phones the second picture of this duo comes first */
 @media (max-width: 760px), (max-width: 1024px) and (orientation: portrait) { .orow--swap-phone { flex-direction: column-reverse; } }
+
+/* The key parts of the process sit on the white page like the rest of the case study (no dark band, no toggle) */
+.expanded-research { --ink: #161616; --muted: #6b6a66; --line: rgba(22, 22, 22, .16); --accent: #161616; background: transparent; color: var(--ink); }
+.is-deep .expanded-research { animation: none; }
+.expanded-research .placeholder__surface { background-color: #e8e8e6; background-image: none; }
