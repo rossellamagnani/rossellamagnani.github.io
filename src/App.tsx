@@ -34,6 +34,14 @@ const link = (path: string) => BASE + path.replace(/^\//, '')
 const asset = <T extends string | undefined>(src: T): T =>
   (src && src.startsWith('/') && !src.startsWith('//') && !src.startsWith(BASE) ? BASE + src.slice(1) : src) as T
 
+const BALLERETTE_BOXES = [
+  { src: '/projects/ballerette/box-yellow.jpg', alt: 'Mockup: yellow ballet flats in an orange box, beside a lid with lilac and orange stripes and the monogram label.' },
+  { src: '/projects/ballerette/box-green.jpg', alt: 'Mockup: olive green flats in a light blue box, beside a lid with an orange and light blue check pattern.' },
+  { src: '/projects/ballerette/box-purple.jpg', alt: 'Mockup: purple suede flats in a blue box with pink tissue paper, beside a lid with pink dots on blue.' },
+  { src: '/projects/ballerette/box-red.jpg', alt: 'Mockup: red patent Mary Janes in a green box, beside a lid with a green and light blue wave pattern.' },
+  { src: '/projects/ballerette/box-brown.jpg', alt: 'Mockup: brown suede flats in a burgundy box, beside a lid with burgundy and lilac stripes and bands of green and yellow checks.' },
+]
+
 // One arrow for the whole site, drawn with straight lines so it looks the same on every system
 // (the → character takes the shape of each font, with curved strokes in Helvetica Neue)
 function Arrow({ direction = 'right', className = '' }: { direction?: 'right' | 'down' | 'up-right'; className?: string }) {
@@ -51,6 +59,7 @@ const projects: { title: string; type: string; slug: string; lang?: 'it'; image:
   { title: 'Gi Group Italy', type: 'BRAND IDENTITY · CAMPAIGNS', slug: 'gi-group', image: '/projects/gi-group/lobby-poster.jpg', focus: '62% 50%' },
   { title: 'Marco Magnani Art', type: 'BRAND IDENTITY · ART DIRECTION', slug: 'marco-magnani-art', image: '/media/6eb7ffe7a5.jpg' },
   { title: 'Pasticceria 900', type: 'PACKAGING · VISUAL DESIGN', slug: 'pasticceria-900', image: '/projects/pasticceria-900/stacked.jpg' },
+  { title: 'Ballerette', type: 'BRAND IDENTITY · PACKAGING', slug: 'ballerette', image: '/projects/ballerette/underground-poster.jpg', focus: '35% 50%' },
   { title: 'Epassi Italia', type: 'BRAND TRANSITION · SOCIAL MEDIA', slug: 'epassi', image: '/projects/epassi/cover.jpg', focus: '50% 50%' },
   { title: 'Sovrapposizioni', type: 'EXHIBITION DESIGN · AI', slug: 'sovrapposizioni', lang: 'it', image: '/media/141ddc64b5.jpg' },
   { title: 'Crossing Kyiv', type: 'EDITORIAL DESIGN · CULTURAL PROJECT', slug: 'crossing-kyiv', image: '/media/80b5605660.jpg', crop: { x: 30.2, y: 47.8, zoom: 1.65 } },
@@ -445,6 +454,54 @@ const caseStudies = [
       { src: '/projects/pasticceria-900/slice.jpg', alt: 'A slice of focaccia with candied fruit and raisins on a plate.' },
       { src: '/projects/pasticceria-900/two-boxes.jpg', alt: 'Mockup: two boxes, one held in the hands showing the text on the back about tradition, craft and quality ingredients.' },
       { src: '/projects/pasticceria-900/box-and-focaccia.jpg', alt: 'Mockup: the closed box with the LA FOCACCIA lettering beside the focaccia on a cake stand.' },
+    ],
+  },
+  {
+    slug: 'ballerette',
+    title: 'Ballerette',
+    lead: 'A new visual identity for ballerette Roma, imagined for its expansion to London.',
+    type: 'Brand identity, packaging, campaign',
+    year: '2026',
+    context: 'Self-initiated project, not commissioned · Concept for the London expansion',
+    team: 'Individual project',
+    role: 'Visual identity, patterns, packaging, merchandise and campaign',
+    tools: 'Illustrator, Photoshop',
+    shortTitle: 'How does a brand of ballet flats from Rome introduce itself to London?',
+    shortCopy:
+      "A self-initiated project, not commissioned: a new visual identity for ballerette Roma, imagined for the brand's expansion to London. A dachshund walks above the logotype and stretches between the two t's of the monogram. Around it I built a system of bright colours and patterns for the shoe boxes and the accessory packaging, embossed insoles, merchandise, a stop motion video and a campaign with playful English headlines for the streets and the Underground of London.",
+    summary: 'From the shoe box to Piccadilly Circus.',
+    quickSteps: [
+      ['01 / Starting point', 'Introduce ballerette Roma to a new audience in London.'],
+      ['02 / Identity', 'A logotype and a monogram with a dachshund, a bright palette and a family of patterns: stripes, checks, dots and waves.'],
+      ['03 / Outcome', 'Shoe boxes, accessory packaging, embossed insoles, merchandise, a stop motion video and an out-of-home campaign in London.'],
+    ],
+    challenge: '',
+    research: [{ title: '', copy: '' }],
+    insight: '',
+    processTitle: '',
+    processDescription: '',
+    cover: {
+      src: '/projects/ballerette/underground-poster.jpg',
+      alt: 'Mockup: a poster at Piccadilly Circus Underground station, a red ballet flat over light blue lace tights, with the ballerette logo.',
+      whole: true,
+    },
+    logos: [
+      { src: '/projects/ballerette/logo-main.png', label: 'Main logo', alt: 'The ballerette Roma main logo: a dachshund walking above the logotype, with ROMA below.', size: 'main' },
+      { src: '/projects/ballerette/logo-monogram.png', label: 'Monogram', alt: 'The monogram: a dachshund passing through two letters t, with ROMA beside them.', size: 'monogram' },
+      { src: '/projects/ballerette/logo-type.png', label: 'Type focus', alt: 'The ballerette logotype alone, with some letters in a heavier weight.', size: 'type' },
+    ],
+    outcome: [
+      { src: '/projects/ballerette/poster-chair.jpg', alt: 'Mockup: a poster with legs in lace tights and purple suede flats standing on a cane chair, with the ballerette logo.' },
+      { src: '/projects/ballerette/bus-shelter.jpg', alt: "Mockup: a bus shelter poster at Borough Station, legs in red Mary Janes over a yellow armchair, 'Sofa, so good'." },
+      { src: '/projects/ballerette/piccadilly-billboard.jpg', alt: "Mockup: a curved billboard at Piccadilly Circus, a dachshund sniffing a pair of turquoise flats on a table, 'The toughest critic in London'." },
+      { src: '/media/ballerette-stopmotion.mp4', poster: '/media/ballerette-stopmotion.jpg', alt: 'Stop motion video: coloured sheets with the patterns of the identity follow one another under the ballerette logo.', autoPlay: true, controls: false, pair: true },
+      { src: '/projects/ballerette/magazine.jpg', alt: 'Mockup: a magazine spread with six pairs of flats and Mary Janes worn with coloured socks, and the ballerette logo.' },
+      { cycle: BALLERETTE_BOXES, offset: 0, pair: true },
+      { cycle: BALLERETTE_BOXES, offset: 2 },
+      { src: '/projects/ballerette/bench.jpg', alt: "Mockup: a lilac bench in front of an orange wall with the ballerette logo, 'Next time wear the flats'.", pair: true },
+      { src: '/projects/ballerette/socks-tube.jpg', alt: 'Mockup: a tube with green and lilac stripes for light blue lace socks, with the monogram on the lid.' },
+      { src: '/projects/ballerette/insoles.jpg', alt: 'Mockup: leather insoles with the embossed ballerette logo.', pair: true },
+      { src: '/projects/ballerette/dog-toys.jpg', alt: 'Mockup: dog toy bones in the colours of the palette, printed with the monogram.' },
     ],
   },
   {
@@ -954,9 +1011,44 @@ function ImageWall({
 // `full` spreads a very wide picture (a score, a panorama) across all seven columns
 // `span` sets a wider landscape picture by hand: it ends on the last column
 // `pair` puts this picture and the next one side by side, 3 columns each
+// `strip` puts a run of pictures all side by side across the full width, in equal columns
 // `squareOnPhone` crops a wide video with its subject in the middle to a square on phones, so the subject reads larger
 // Social posts shown one by one, like on Instagram: the cover first, then the other slides with the arrows
 // (or a swipe on a phone). Posts go two per row, the second lower, so the page keeps the staggered rhythm.
+// A brand's logo variants one at a time, centred, with a line of dots below to switch between them;
+// the name of the variant shown appears under its dot
+function LogoSwitcher({ logos }: { logos: { src: string; alt: string; label: string; size: string }[] }) {
+  const [active, setActive] = useState(0)
+  return (
+    <div className="logo-switcher">
+      <div className="logo-switcher__stage">
+        {logos.map((logo, i) => (
+          <img
+            key={logo.src}
+            src={asset(logo.src)}
+            alt={i === active ? logo.alt : ''}
+            aria-hidden={i !== active}
+            className={`logo-switcher__logo logo-switcher__logo--${logo.size} ${i === active ? 'is-active' : ''}`}
+          />
+        ))}
+      </div>
+      <div className="logo-switcher__track" role="group" aria-label="Logo variants">
+        {logos.map((logo, i) => (
+          <button
+            type="button"
+            key={logo.src}
+            className={`logo-switcher__dot ${i === active ? 'is-active' : ''}`}
+            aria-pressed={i === active}
+            onClick={() => setActive(i)}
+          >
+            <span className="logo-switcher__label">{logo.label}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 type CarouselPost = { title: string; slides: { src: string; alt: string }[] }
 function CarouselRows({ posts }: { posts: CarouselPost[] }) {
   const rows: CarouselPost[][] = []
@@ -1044,7 +1136,36 @@ function Carousel({ post, shifted = false, style }: { post: CarouselPost; shifte
   )
 }
 
-type OutcomePic = { src?: string; alt?: string; caption: string; tall?: boolean; pair?: boolean; full?: boolean; span?: number; squareOnPhone?: boolean; phoneSrc?: string; phonePoster?: string; poster?: string; autoPlay?: boolean; controls?: boolean; crop?: readonly number[] }
+// A set of pictures that follow one another with a cross-fade, like a short video. Two slots with the
+// same pictures and different `offset`s never show the same picture at once: they share one clock,
+// the second slot changes half a step after the first, and its offset keeps it at least one picture away.
+const CYCLE_STEP = 2600
+function CycleSlot({ pics, offset, style }: { pics: readonly { src: string; alt: string }[]; offset: number; style: React.CSSProperties }) {
+  const lag = offset ? CYCLE_STEP / 2 : 0
+  const at = () => (Math.floor((Date.now() + lag) / CYCLE_STEP) + offset) % pics.length
+  const [active, setActive] = useState(at)
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const id = window.setInterval(() => setActive(at()), 200)
+    return () => window.clearInterval(id)
+  }, [])
+  return (
+    <figure className="orow__item cycle-slot" style={style}>
+      {pics.map((pic, i) => (
+        <img
+          key={pic.src}
+          src={asset(pic.src)}
+          alt={i === active ? pic.alt : ''}
+          aria-hidden={i !== active}
+          loading="lazy"
+          className={i === active ? 'is-active' : ''}
+        />
+      ))}
+    </figure>
+  )
+}
+
+type OutcomePic = { src?: string; alt?: string; caption: string; tall?: boolean; pair?: boolean; full?: boolean; span?: number; squareOnPhone?: boolean; phoneSrc?: string; phonePoster?: string; poster?: string; autoPlay?: boolean; controls?: boolean; crop?: readonly number[]; strip?: boolean; cycle?: readonly { src: string; alt: string }[]; offset?: number }
 function OutcomeRows({ items, turn = 0 }: { items: OutcomePic[]; turn?: number }) {
   type Cell = OutcomePic & { start: number; span: number; shift?: boolean }
   const rows: Cell[][] = []
@@ -1055,7 +1176,13 @@ function OutcomeRows({ items, turn = 0 }: { items: OutcomePic[]; turn?: number }
   while (i < items.length) {
     const a = items[i]
     const b = items[i + 1]
-    if (a.full) {
+    if (a.strip) {
+      // a run of pictures all side by side across the full width, equal columns
+      let n = 0
+      while (items[i + n]?.strip) n += 1
+      rows.push(items.slice(i, i + n).map(item => ({ ...item, start: 0, span: 0 })))
+      i += n
+    } else if (a.full) {
       rows.push([{ ...a, start: 1, span: 7 }])
       i += 1
     } else if (a.pair && b) {
@@ -1093,8 +1220,15 @@ function OutcomeRows({ items, turn = 0 }: { items: OutcomePic[]; turn?: number }
   return (
     <div className="outcome-rows">
       {rows.map((row, r) => (
-        <div className="orow" key={r}>
-          {row.map(cell => (
+        <div className={`orow ${row[0].strip ? 'orow--strip' : ''}`} key={r} style={row[0].strip ? ({ '--n': row.length } as React.CSSProperties) : undefined}>
+          {row.map(cell => cell.cycle ? (
+            <CycleSlot
+              key={`${r}-${cell.start}`}
+              pics={cell.cycle}
+              offset={cell.offset ?? 0}
+              style={{ '--start': cell.start, '--span': cell.span } as React.CSSProperties}
+            />
+          ) : (
             <Placeholder
               key={cell.src ?? `${r}-${cell.start}`}
               className={`orow__item ${cell.shift ? 'is-shifted' : ''} ${cell.tall ? 'is-tall' : ''} ${cell.crop ? 'is-cropped' : ''} ${cell.squareOnPhone ? 'is-square-phone' : ''}`}
@@ -1360,7 +1494,8 @@ function ProjectCase({ project }: { project: (typeof caseStudies)[number] }) {
   const media = project as {
     cover?: Pic & { phoneSrc?: string; focus?: string; crop?: readonly number[]; poster?: string; loopSilently?: boolean; whole?: boolean }
     carousels?: { title: string; slides: Pic[] }[]
-    outcome?: (Pic & { tall?: boolean; pair?: boolean; crop?: readonly number[]; poster?: string; autoPlay?: boolean; controls?: boolean })[]
+    logos?: { src: string; alt: string; label: string; size: string }[]
+    outcome?: (Pic & { tall?: boolean; pair?: boolean; crop?: readonly number[]; poster?: string; autoPlay?: boolean; controls?: boolean; strip?: boolean; cycle?: { src: string; alt: string }[]; offset?: number })[]
     deep?: {
       context?: Pic
       framework?: Pic
@@ -1377,7 +1512,7 @@ function ProjectCase({ project }: { project: (typeof caseStudies)[number] }) {
   }
   const deep = media.deep
   // projects without the optional deep dive (no research material shown)
-  const noDeepDive = ['crossing-kyiv', 'a-drop-of-corruption', 'brera-district', 'pasticceria-900', 'gi-group', 'epassi'].includes(project.slug)
+  const noDeepDive = ['crossing-kyiv', 'a-drop-of-corruption', 'brera-district', 'pasticceria-900', 'ballerette', 'gi-group', 'epassi'].includes(project.slug)
   const [deepView, setDeepView] = useState(false)
   const projectIndex = projects.findIndex(item => item.slug === project.slug)
   const nextProject = projects[(projectIndex + 1) % projects.length]
@@ -1623,6 +1758,7 @@ function ProjectCase({ project }: { project: (typeof caseStudies)[number] }) {
           <div className={`outcome-gallery outcome-gallery--${project.slug} reveal`}>
             <span className="outcome-gallery__number">03</span>
             <h2><Lines text={project.summary} /></h2>
+            {media.logos && <LogoSwitcher logos={media.logos} />}
             {media.carousels ? (
               <>
                 {media.outcome && <OutcomeRows items={media.outcome.map(({ src, alt }) => ({ src, alt, caption: alt, full: true }))} />}
@@ -1631,7 +1767,7 @@ function ProjectCase({ project }: { project: (typeof caseStudies)[number] }) {
             ) : <OutcomeRows
               items={
                 media.outcome
-                  ? media.outcome.map(({ src, alt, tall, pair, crop, poster, autoPlay, controls }) => ({ src, alt, tall, pair, crop, poster, autoPlay, controls, caption: alt }))
+                  ? media.outcome.map(({ src, alt, tall, pair, crop, poster, autoPlay, controls, strip, cycle, offset }) => ({ src, alt, tall, pair, crop, poster, autoPlay, controls, strip, cycle, offset, caption: alt ?? '' }))
                   : project.slug === 'a-drop-of-corruption'
                     ? [{ caption: `${project.title}: video` }]
                     : [
