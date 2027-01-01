@@ -509,7 +509,7 @@ const caseStudies = [
     tools: 'Illustrator, Photoshop',
     shortTitle: "Safeguard what exists. Build what's next.",
     shortCopy:
-      "Founded in 2002, Eudaimon was the first organisation to structure corporate welfare in Italy and, over twenty years, became the country's benchmark in the sector. After its acquisition by Epassi, the Finnish fintech and European leader in employee benefits, Eudaimon was about to become Epassi Italia. The challenge was to find the common ground between two identities and to protect everything that twenty years of trust had built. During my internship at CBA Design Italy, within the agency team, I took care of the social media and the website for the transition.",
+      "Founded in 2002, Eudaimon was the first organisation to structure corporate welfare in Italy and, over twenty years, became the country's benchmark in the sector. After its acquisition by Epassi, the Finnish fintech and European leader in employee benefits, Eudaimon was about to become Epassi Italia. The challenge was to find the common ground between two identities and to protect everything that twenty years of trust had built. During my internship at CBA Design Italy, within the agency team, I took care of the social media and the website for the transition. The posts were designed for two different channels, LinkedIn and Instagram.",
     summary: 'From Eudaimon to Epassi Italia, on social media and the web.',
     quickSteps: [
       ['01 / Common ground', 'A pioneer in Italy and a European disruptor, sharing the same belief: wellbeing is not a perk, it is a right.'],
@@ -560,7 +560,6 @@ const caseStudies = [
         title: "Holidays 2027",
         slides: [
           { src: '/projects/epassi/holidays-card-1.jpg', alt: "A tropical beach: 'Anche a te e famiglia!' Use your welfare credit to book your 2027 holidays." },
-          { src: '/projects/epassi/holidays-card-2.jpg', alt: "Second version of the card, with the headline only." },
         ],
       },
       {
@@ -575,10 +574,19 @@ const caseStudies = [
         ],
       },
       {
+        title: "Meal vouchers in numbers",
+        slides: [
+          { src: '/projects/epassi/meal-voucher-numbers-1.jpg', alt: "Cover: a slice of bread with tomatoes, 'Quanto conta un buono pasto per le tue persone?'" },
+          { src: '/projects/epassi/meal-voucher-numbers-2.jpg', alt: "68% of employees consider the meal voucher the most important benefit, shown as a bar chart." },
+          { src: '/projects/epassi/meal-voucher-numbers-3.jpg', alt: "78% say it contributes to their wellbeing, shown as rows of figures." },
+          { src: '/projects/epassi/meal-voucher-numbers-4.jpg', alt: "72% consider the best benefits those that help save on everyday expenses. Source: Il Grande Gap 2026." },
+          { src: '/projects/epassi/meal-voucher-numbers-5.jpg', alt: "Closing slide on cream: 'Un benefit quotidiano. Un valore concreto per le tue persone.'" },
+        ],
+      },
+      {
         title: "Meal voucher card",
         slides: [
-          { src: '/projects/epassi/meal-voucher-card-1.jpg', alt: "Cream version: 'Buoni propositi, buone abitudini, buone occasioni, buoni pasto.'" },
-          { src: '/projects/epassi/meal-voucher-card-2.jpg', alt: "Orange version: 'Buoni propositi, buone abitudini, buone notizie, buoni pasto.'" },
+          { src: '/projects/epassi/meal-voucher-card-2.jpg', alt: "'Buoni propositi, buone abitudini, buone notizie, buoni pasto.'" },
         ],
       },
     ],
