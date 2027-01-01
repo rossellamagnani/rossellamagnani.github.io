@@ -468,12 +468,12 @@ const caseStudies = [
     tools: 'Illustrator, Photoshop',
     shortTitle: 'How does a brand of ballet flats from Rome introduce itself to London?',
     shortCopy:
-      "A self-initiated project, not commissioned: a new visual identity for ballerette Roma, imagined for the brand's expansion to London. The symbol is a dachshund, a dog that walks low to the ground, as a nod to low, flat shoes. It walks above the logotype and stretches between the two t's of the monogram. I wanted the brand to have a lively spirit, playful and jokey, and this carries through the whole identity. It shows in the bright colours, in the patterns of stripes, checks, dots and waves, and in a tone of voice made of witty English headlines such as 'Sofa, so good' and 'Next time wear the flats'. The system runs across the shoe boxes, the accessory packaging, embossed insoles, merchandise, a stop motion video and a campaign for the streets and the Underground of London.",
+      "A self-initiated project, not commissioned: a new visual identity for ballerette Roma, imagined for the brand's expansion to London. The symbol is a dachshund, a dog that walks low to the ground, as a nod to low, flat shoes. It walks above the logotype and stretches between the two t's of the monogram. I wanted the brand to have a lively spirit, playful and jokey, and this carries through the whole identity. It shows in the bright colours, in the patterns of stripes, checks, dots and waves, and in a tone of voice made of witty English headlines. The system runs across the shoe boxes, the accessory packaging, embossed insoles, merchandise and a campaign for the streets and the Underground of London.",
     summary: 'From the shoe box to Piccadilly Circus.',
     quickSteps: [
       ['01 / Starting point', 'Introduce ballerette Roma to a new audience in London.'],
       ['02 / Identity', 'A dachshund, low to the ground like flat shoes, in the logotype and the monogram. A playful, jokey spirit in the bright palette, the patterns and the tone of voice.'],
-      ['03 / Outcome', 'Shoe boxes, accessory packaging, embossed insoles, merchandise, a stop motion video and an out-of-home campaign in London.'],
+      ['03 / Outcome', 'Shoe boxes, accessory packaging, embossed insoles, merchandise and an out-of-home campaign in London.'],
     ],
     challenge: '',
     research: [{ title: '', copy: '' }],
