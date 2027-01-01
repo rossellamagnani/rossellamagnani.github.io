@@ -2009,3 +2009,5 @@ figure.placeholder.hero__media.is-cropped .placeholder__surface { aspect-ratio: 
 @media (max-width: 760px), (max-width: 1024px) and (orientation: portrait) {
   .teca-plan .teca-plan__station { min-height: 180px; }
 }
+/* no frame behind the plan on phones either */
+@media (max-width: 760px), (max-width: 1024px) and (orientation: portrait) { .teca-plan { background: none; padding: 0; } }
