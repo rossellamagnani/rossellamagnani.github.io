@@ -473,6 +473,7 @@ const caseStudies = [
     processDescription: '',
     cover: {
       src: '/projects/gi-group/lobby-poster.jpg',
+      phoneSrc: '/projects/gi-group/lobby-poster-phone.jpg',
       alt: "A poster reading 'La tua storia è importante' on a blue wall in an office lobby, with people walking past.",
       focus: '62% 50%',
     },
@@ -1357,7 +1358,7 @@ function ProjectCase({ project }: { project: (typeof caseStudies)[number] }) {
   // pictures are optional per project; until a project has them its frames stay grey
   type Pic = { src: string; alt: string }
   const media = project as {
-    cover?: Pic & { focus?: string; crop?: readonly number[]; poster?: string; loopSilently?: boolean; whole?: boolean }
+    cover?: Pic & { phoneSrc?: string; focus?: string; crop?: readonly number[]; poster?: string; loopSilently?: boolean; whole?: boolean }
     carousels?: { title: string; slides: Pic[] }[]
     outcome?: (Pic & { tall?: boolean; pair?: boolean; crop?: readonly number[]; poster?: string; autoPlay?: boolean; controls?: boolean })[]
     deep?: {
@@ -1434,6 +1435,7 @@ function ProjectCase({ project }: { project: (typeof caseStudies)[number] }) {
           <Placeholder
             caption={`${project.title}: main project visual`}
             src={media.cover?.src}
+            phoneSrc={media.cover?.phoneSrc}
             alt={media.cover?.alt}
             focus={media.cover?.focus}
             poster={media.cover?.poster}
