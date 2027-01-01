@@ -525,6 +525,9 @@ const caseStudies = [
       src: '/projects/epassi/cover.jpg',
       alt: "Epassi Instagram post on an orange background: two friends laughing among gifts, 'Il bello di fare un regalo.'",
     },
+    outcome: [
+      { src: '/projects/epassi/website.jpg', alt: "The Epassi Italia website on a laptop: 'Semplifichiamo il welfare per un benessere consapevole.'" },
+    ],
     carousels: [
       {
         title: "Meal vouchers",
@@ -1618,7 +1621,12 @@ function ProjectCase({ project }: { project: (typeof caseStudies)[number] }) {
           <div className={`outcome-gallery outcome-gallery--${project.slug} reveal`}>
             <span className="outcome-gallery__number">03</span>
             <h2><Lines text={project.summary} /></h2>
-            {media.carousels ? <CarouselRows posts={media.carousels} /> : <OutcomeRows
+            {media.carousels ? (
+              <>
+                {media.outcome && <OutcomeRows items={media.outcome.map(({ src, alt }) => ({ src, alt, caption: alt, full: true }))} />}
+                <CarouselRows posts={media.carousels} />
+              </>
+            ) : <OutcomeRows
               items={
                 media.outcome
                   ? media.outcome.map(({ src, alt, tall, pair, crop, poster, autoPlay, controls }) => ({ src, alt, tall, pair, crop, poster, autoPlay, controls, caption: alt }))
