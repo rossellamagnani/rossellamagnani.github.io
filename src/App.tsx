@@ -51,6 +51,7 @@ const projects: { title: string; type: string; slug: string; lang?: 'it'; image:
   { title: 'Gi Group Italy', type: 'BRAND IDENTITY · CAMPAIGNS', slug: 'gi-group', image: '/projects/gi-group/lobby-poster.jpg', focus: '62% 50%' },
   { title: 'Marco Magnani Art', type: 'BRAND IDENTITY · ART DIRECTION', slug: 'marco-magnani-art', image: '/media/6eb7ffe7a5.jpg' },
   { title: 'Pasticceria 900', type: 'PACKAGING · VISUAL DESIGN', slug: 'pasticceria-900', image: '/projects/pasticceria-900/stacked.jpg' },
+  { title: 'Ballerette', type: 'BRAND IDENTITY · PACKAGING', slug: 'ballerette', image: '/projects/ballerette/bench.jpg', focus: '50% 60%' },
   { title: 'Epassi Italia', type: 'BRAND TRANSITION · SOCIAL MEDIA', slug: 'epassi', image: '/projects/epassi/cover.jpg', focus: '50% 50%' },
   { title: 'Sovrapposizioni', type: 'EXHIBITION DESIGN · AI', slug: 'sovrapposizioni', lang: 'it', image: '/media/141ddc64b5.jpg' },
   { title: 'Crossing Kyiv', type: 'EDITORIAL DESIGN · CULTURAL PROJECT', slug: 'crossing-kyiv', image: '/media/80b5605660.jpg', crop: { x: 30.2, y: 47.8, zoom: 1.65 } },
@@ -445,6 +446,52 @@ const caseStudies = [
       { src: '/projects/pasticceria-900/slice.jpg', alt: 'A slice of focaccia with candied fruit and raisins on a plate.' },
       { src: '/projects/pasticceria-900/two-boxes.jpg', alt: 'Mockup: two boxes, one held in the hands showing the text on the back about tradition, craft and quality ingredients.' },
       { src: '/projects/pasticceria-900/box-and-focaccia.jpg', alt: 'Mockup: the closed box with the LA FOCACCIA lettering beside the focaccia on a cake stand.' },
+    ],
+  },
+  {
+    slug: 'ballerette',
+    title: 'Ballerette',
+    lead: 'A new visual identity for ballerette Roma, imagined for its expansion to London.',
+    type: 'Brand identity, packaging, campaign',
+    year: '2026',
+    context: 'Self-initiated project, not commissioned · Concept for the London expansion',
+    team: 'Individual project',
+    role: 'Visual identity, patterns, packaging, merchandise and campaign',
+    tools: 'Illustrator, Photoshop',
+    shortTitle: 'How does a brand of ballet flats from Rome introduce itself to London?',
+    shortCopy:
+      "A self-initiated project, not commissioned: a new visual identity for ballerette Roma, imagined for the brand's expansion to London. A dachshund walks above the logotype and stretches between the two t's of the monogram. Around it I built a system of bright colours and patterns for the shoe boxes and the accessory packaging, embossed insoles, merchandise, a stop motion video and a campaign with playful English headlines for the streets and the Underground of London.",
+    summary: 'From the shoe box to Piccadilly Circus.',
+    quickSteps: [
+      ['01 / Starting point', 'Introduce ballerette Roma to a new audience in London.'],
+      ['02 / Identity', 'A logotype and a monogram with a dachshund, a bright palette and a family of patterns: stripes, checks, dots and waves.'],
+      ['03 / Outcome', 'Shoe boxes, accessory packaging, embossed insoles, merchandise, a stop motion video and an out-of-home campaign in London.'],
+    ],
+    challenge: '',
+    research: [{ title: '', copy: '' }],
+    insight: '',
+    processTitle: '',
+    processDescription: '',
+    cover: {
+      src: '/projects/ballerette/piccadilly-billboard.jpg',
+      alt: "Mockup: a curved billboard at Piccadilly Circus, a dachshund sniffing a pair of turquoise flats on a table, 'The toughest critic in London'.",
+      whole: true,
+    },
+    outcome: [
+      { src: '/media/ballerette-stopmotion.mp4', poster: '/media/ballerette-stopmotion.jpg', alt: 'Stop motion video: coloured sheets with the patterns of the identity follow one another under the ballerette logo.', autoPlay: true, controls: false },
+      { src: '/projects/ballerette/bus-shelter.jpg', alt: "Mockup: a bus shelter poster at Borough Station, legs in red Mary Janes over a yellow armchair, 'Sofa, so good'.", tall: true },
+      { src: '/projects/ballerette/underground-poster.jpg', alt: 'Mockup: a poster at Piccadilly Circus Underground station, a red ballet flat over light blue lace tights, with the ballerette logo.', tall: true },
+      { src: '/projects/ballerette/bench.jpg', alt: "Mockup: a lilac bench in front of an orange wall with the ballerette logo, 'Next time wear the flats'.", tall: true },
+      { src: '/projects/ballerette/poster-chair.jpg', alt: 'Mockup: a poster with legs in lace tights and purple suede flats standing on a cane chair, with the ballerette logo.', pair: true },
+      { src: '/projects/ballerette/magazine.jpg', alt: 'Mockup: a magazine spread with six pairs of flats and Mary Janes worn with coloured socks, and the ballerette logo.' },
+      { src: '/projects/ballerette/box-yellow.jpg', alt: 'Mockup: yellow ballet flats in an orange box, beside a lid with lilac and orange stripes and the monogram label.', pair: true },
+      { src: '/projects/ballerette/box-green.jpg', alt: 'Mockup: olive green flats in a light blue box, beside a lid with an orange and light blue check pattern.' },
+      { src: '/projects/ballerette/box-purple.jpg', alt: 'Mockup: purple suede flats in a blue box with pink tissue paper, beside a lid with pink dots on blue.', pair: true },
+      { src: '/projects/ballerette/box-red.jpg', alt: 'Mockup: red patent Mary Janes in a green box, beside a lid with a green and light blue wave pattern.' },
+      { src: '/projects/ballerette/box-brown.jpg', alt: 'Mockup: brown suede flats in a burgundy box, beside a lid with burgundy and lilac stripes and bands of green and yellow checks.', pair: true },
+      { src: '/projects/ballerette/socks-tube.jpg', alt: 'Mockup: a tube with green and lilac stripes for light blue lace socks, with the monogram on the lid.' },
+      { src: '/projects/ballerette/insoles.jpg', alt: 'Mockup: leather insoles with the embossed ballerette logo.', pair: true },
+      { src: '/projects/ballerette/dog-toys.jpg', alt: 'Mockup: dog toy bones in the colours of the palette, printed with the monogram.' },
     ],
   },
   {
@@ -1377,7 +1424,7 @@ function ProjectCase({ project }: { project: (typeof caseStudies)[number] }) {
   }
   const deep = media.deep
   // projects without the optional deep dive (no research material shown)
-  const noDeepDive = ['crossing-kyiv', 'a-drop-of-corruption', 'brera-district', 'pasticceria-900', 'gi-group', 'epassi'].includes(project.slug)
+  const noDeepDive = ['crossing-kyiv', 'a-drop-of-corruption', 'brera-district', 'pasticceria-900', 'ballerette', 'gi-group', 'epassi'].includes(project.slug)
   const [deepView, setDeepView] = useState(false)
   const projectIndex = projects.findIndex(item => item.slug === project.slug)
   const nextProject = projects[(projectIndex + 1) % projects.length]
