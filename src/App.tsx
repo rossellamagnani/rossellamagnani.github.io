@@ -491,9 +491,9 @@ const caseStudies = [
       { src: '/projects/ballerette/logo-type.png', label: 'Type focus', alt: 'The ballerette logotype alone, with some letters in a heavier weight.', size: 'type' },
     ],
     outcome: [
-      { src: '/projects/ballerette/poster-chair.jpg', alt: 'Mockup: a poster with legs in lace tights and purple suede flats standing on a cane chair, with the ballerette logo.' },
-      { src: '/projects/ballerette/bus-shelter.jpg', alt: "Mockup: a bus shelter poster at Borough Station, legs in red Mary Janes over a yellow armchair, 'Sofa, so good'." },
-      { src: '/projects/ballerette/piccadilly-billboard.jpg', alt: "Mockup: a curved billboard at Piccadilly Circus, a dachshund sniffing a pair of turquoise flats on a table, 'The toughest critic in London'." },
+      { src: '/projects/ballerette/poster-chair.jpg', alt: 'Mockup: a poster with legs in lace tights and purple suede flats standing on a cane chair, with the ballerette logo.', solo: true },
+      { src: '/projects/ballerette/bus-shelter.jpg', alt: "Mockup: a bus shelter poster at Borough Station, legs in red Mary Janes over a yellow armchair, 'Sofa, so good'.", solo: true },
+      { src: '/projects/ballerette/piccadilly-billboard.jpg', alt: "Mockup: a curved billboard at Piccadilly Circus, a dachshund sniffing a pair of turquoise flats on a table, 'The toughest critic in London'.", solo: true },
       { src: '/media/ballerette-stopmotion.mp4', poster: '/media/ballerette-stopmotion.jpg', alt: 'Stop motion video: coloured sheets with the patterns of the identity follow one another under the ballerette logo.', autoPlay: true, controls: false, duo: true },
       { src: '/projects/ballerette/magazine.jpg', alt: 'Mockup: a magazine spread with six pairs of flats and Mary Janes worn with coloured socks, and the ballerette logo.', duo: true },
       ...BALLERETTE_BOXES.map(box => ({ ...box, strip: true })),
@@ -1164,7 +1164,7 @@ function CycleSlot({ pics, offset, style }: { pics: readonly { src: string; alt:
   )
 }
 
-type OutcomePic = { src?: string; alt?: string; caption: string; tall?: boolean; pair?: boolean; full?: boolean; span?: number; squareOnPhone?: boolean; phoneSrc?: string; phonePoster?: string; poster?: string; autoPlay?: boolean; controls?: boolean; crop?: readonly number[]; strip?: boolean; duo?: boolean; side?: number; cycle?: readonly { src: string; alt: string }[]; offset?: number }
+type OutcomePic = { src?: string; alt?: string; caption: string; tall?: boolean; pair?: boolean; full?: boolean; span?: number; squareOnPhone?: boolean; phoneSrc?: string; phonePoster?: string; poster?: string; autoPlay?: boolean; controls?: boolean; crop?: readonly number[]; strip?: boolean; duo?: boolean; solo?: boolean; side?: number; cycle?: readonly { src: string; alt: string }[]; offset?: number }
 function OutcomeRows({ items, turn = 0 }: { items: OutcomePic[]; turn?: number }) {
   type Cell = OutcomePic & { start: number; span: number; shift?: boolean }
   const rows: Cell[][] = []
@@ -1181,6 +1181,10 @@ function OutcomeRows({ items, turn = 0 }: { items: OutcomePic[]; turn?: number }
       while (items[i + n]?.strip) n += 1
       rows.push(items.slice(i, i + n).map(item => ({ ...item, start: 0, span: 0 })))
       i += n
+    } else if (a.solo) {
+      // one picture as wide as each picture of a duo, placed centre, left or right in turn
+      rows.push([{ ...a, start: 0, span: 0, side: wideTurn++ % 3 }])
+      i += 1
     } else if (a.duo && b) {
       // two pictures almost touching, the pair placed centre, left or right in turn with the landscape pictures
       const side = wideTurn++ % 3
@@ -1225,7 +1229,7 @@ function OutcomeRows({ items, turn = 0 }: { items: OutcomePic[]; turn?: number }
     <div className="outcome-rows">
       {rows.map((row, r) => (
         <div
-          className={`orow ${row[0].strip ? 'orow--strip' : ''} ${row[0].duo ? `orow--duo orow--duo-${['centre', 'left', 'right'][row[0].side ?? 0]}` : ''}`}
+          className={`orow ${row[0].strip ? 'orow--strip' : ''} ${row[0].duo || row[0].solo ? `orow--duo orow--duo-${['centre', 'left', 'right'][row[0].side ?? 0]}` : ''}`}
           key={r}
           style={row[0].strip ? ({ '--n': row.length } as React.CSSProperties) : undefined}
         >
@@ -1503,7 +1507,7 @@ function ProjectCase({ project }: { project: (typeof caseStudies)[number] }) {
     cover?: Pic & { phoneSrc?: string; focus?: string; crop?: readonly number[]; poster?: string; loopSilently?: boolean; whole?: boolean }
     carousels?: { title: string; slides: Pic[] }[]
     logos?: { src: string; alt: string; label: string; size: string }[]
-    outcome?: (Pic & { tall?: boolean; pair?: boolean; crop?: readonly number[]; poster?: string; autoPlay?: boolean; controls?: boolean; strip?: boolean; duo?: boolean; cycle?: { src: string; alt: string }[]; offset?: number })[]
+    outcome?: (Pic & { tall?: boolean; pair?: boolean; crop?: readonly number[]; poster?: string; autoPlay?: boolean; controls?: boolean; strip?: boolean; duo?: boolean; solo?: boolean; cycle?: { src: string; alt: string }[]; offset?: number })[]
     deep?: {
       context?: Pic
       framework?: Pic
@@ -1775,7 +1779,7 @@ function ProjectCase({ project }: { project: (typeof caseStudies)[number] }) {
             ) : <OutcomeRows
               items={
                 media.outcome
-                  ? media.outcome.map(({ src, alt, tall, pair, crop, poster, autoPlay, controls, strip, duo, cycle, offset }) => ({ src, alt, tall, pair, crop, poster, autoPlay, controls, strip, duo, cycle, offset, caption: alt ?? '' }))
+                  ? media.outcome.map(({ src, alt, tall, pair, crop, poster, autoPlay, controls, strip, duo, solo, cycle, offset }) => ({ src, alt, tall, pair, crop, poster, autoPlay, controls, strip, duo, solo, cycle, offset, caption: alt ?? '' }))
                   : project.slug === 'a-drop-of-corruption'
                     ? [{ caption: `${project.title}: video` }]
                     : [
