@@ -468,12 +468,12 @@ const caseStudies = [
     tools: 'Illustrator, Photoshop',
     shortTitle: 'How does a brand of ballet flats from Rome introduce itself to London?',
     shortCopy:
-      "A self-initiated project, not commissioned. Ballerette Roma has opened a shop in London, and with it comes the need for a more international identity, better suited to an audience abroad. This is the new visual identity I imagined for that step. The symbol is a dachshund, a dog that walks low to the ground, as a nod to low, flat shoes. It walks above the logotype and stretches between the two t's of the monogram. I wanted the brand to have a lively spirit, playful and jokey, and this carries through the whole identity. It shows in the bright colours, in the patterns of stripes, checks, dots and waves, and in a tone of voice made of witty English headlines. The identity runs from the logo to the campaign and the merchandise, across shoe boxes, accessory packaging, embossed insoles and posters for the streets and the Underground of London.",
+      "A self-initiated project, not commissioned. Ballerette Roma has opened a shop in London, and with it comes the need for a more international identity, better suited to an audience abroad. This is the new visual identity I imagined for that step. The symbol is a dachshund, a dog that walks low to the ground, as a nod to low, flat shoes. It walks above the logotype and stretches between the two t's of the monogram. I wanted the brand to have a lively spirit, playful and jokey, and this carries through the whole identity. It shows in the bright colours, in the patterns of stripes, checks, dots and waves, and in a tone of voice made of witty English headlines. The identity runs from the logo to the packaging, the campaign and the merchandise: shoe boxes and accessory packaging, posters for the streets and the Underground of London, and branded objects.",
     summary: 'From the shoe box to Piccadilly Circus.',
     quickSteps: [
       ['01 / Starting point', 'Ballerette Roma opens a shop in London and needs a more international identity, suited to an audience abroad.'],
       ['02 / Identity', 'A dachshund, low to the ground like flat shoes, in the logotype and the monogram. A playful, jokey spirit in the bright palette, the patterns and the tone of voice.'],
-      ['03 / Outcome', 'Shoe boxes, accessory packaging, embossed insoles, merchandise and an out-of-home campaign in London.'],
+      ['03 / Outcome', 'A visual identity applied to packaging, an out-of-home campaign in London and merchandise.'],
     ],
     challenge: '',
     research: [{ title: '', copy: '' }],
