@@ -52,7 +52,7 @@ const projects: { title: string; type: string; slug: string; lang?: 'it'; image:
   { title: 'Sovrapposizioni', type: 'EXHIBITION DESIGN · AI', slug: 'sovrapposizioni', lang: 'it', image: '/media/141ddc64b5.jpg' },
   { title: 'Marco Magnani Art', type: 'BRAND IDENTITY · ART DIRECTION', slug: 'marco-magnani-art', image: '/media/6eb7ffe7a5.jpg' },
   { title: 'Pasticceria 900', type: 'PACKAGING · VISUAL DESIGN', slug: 'pasticceria-900', image: '/projects/pasticceria-900/stacked.jpg' },
-  { title: 'Epassi Italia', type: 'BRAND TRANSITION · SOCIAL MEDIA', slug: 'epassi', image: '/projects/epassi/greetings-1.jpg', focus: '50% 35%' },
+  { title: 'Epassi Italia', type: 'BRAND TRANSITION · SOCIAL MEDIA', slug: 'epassi', image: '/projects/epassi/cover.jpg', focus: '50% 50%' },
   { title: 'Crossing Kyiv', type: 'EDITORIAL DESIGN · CULTURAL PROJECT', slug: 'crossing-kyiv', image: '/media/80b5605660.jpg', crop: { x: 30.2, y: 47.8, zoom: 1.65 } },
   { title: 'a drop of corruption', type: 'AI VIDEO · ART DIRECTION', slug: 'a-drop-of-corruption', image: '', video: '/media/4d1d4bed17.mp4' },
   { title: 'PRO Brera', type: 'SPECULATIVE DESIGN · SPATIAL', slug: 'brera-district', image: '/projects/pro-brera.svg', focus: '50% 0%' },
@@ -522,8 +522,8 @@ const caseStudies = [
     processTitle: '',
     processDescription: '',
     cover: {
-      src: '/projects/epassi/greetings-1.jpg',
-      alt: "Epassi Christmas post: a family hugging under warm lights, 'Ti auguriamo di stare bene.'",
+      src: '/projects/epassi/cover.jpg',
+      alt: "Epassi Instagram post on an orange background: two friends laughing among gifts, 'Il bello di fare un regalo.'",
     },
     carousels: [
       {
@@ -554,6 +554,12 @@ const caseStudies = [
           { src: '/projects/epassi/christmas-break-4.jpg', alt: "A woman doing yoga: 'Inspira. Espira. Non pensare al cenone.'" },
           { src: '/projects/epassi/christmas-break-5.jpg', alt: "Two women at an exhibition: 'Qualcosa da ammirare oltre ad albero e presepe.'" },
           { src: '/projects/epassi/christmas-break-6.jpg', alt: "Closing slide on cream: 'Queste feste, regalati un po' di tempo per te.'" },
+        ],
+      },
+      {
+        title: "Season's greetings",
+        slides: [
+          { src: '/projects/epassi/greetings-1.jpg', alt: "A family hugging under warm lights: 'Ti auguriamo di stare bene.' Buone Feste da Epassi." },
         ],
       },
       {
