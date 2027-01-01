@@ -477,8 +477,6 @@ const caseStudies = [
     },
     outcome: [
       { src: '/projects/gi-group/posters-office.jpg', alt: "Two framed posters on a sideboard: 'Creiamo insieme nuovi legami' and 'La tua storia è importante'." },
-      { src: '/projects/gi-group/training-hub-laptop.jpg', alt: "A laptop showing a Gi Group Training Hub page with the headline 'Il futuro prende forma'.", pair: true },
-      { src: '/projects/gi-group/women4-home.jpg', alt: "The Women4 home page: 'Libera di cogliere le tue opportunità' on pink, with an illustrated portrait." },
       { src: '/projects/gi-group/brochure.jpg', alt: 'Two people reading a Gi Group brochure at a desk.', pair: true },
       { src: '/projects/gi-group/stand.jpg', alt: "A Gi Group exhibition stand with the headline 'Tu la visione. Noi l'azione. Insieme.'" },
       { src: '/projects/gi-group/stationery.jpg', alt: 'Stationery in the brand blues: business cards, a badge with lanyard, pens, a mug and a notebook.' },
