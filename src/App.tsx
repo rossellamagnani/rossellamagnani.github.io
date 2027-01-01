@@ -455,7 +455,7 @@ const caseStudies = [
     context: 'Internship at CBA Design Italy · for Gi Group',
     team: 'Group project, CBA Design Italy team',
     role: 'Applying the new identity across print, out-of-home, event and presentation materials',
-    tools: 'Illustrator, InDesign, Photoshop',
+    tools: 'Illustrator, Photoshop, InDesign, PowerPoint, Word',
     shortTitle: 'An expert, approachable and reliable partner, in every touchpoint.',
     shortCopy:
       "The goal was to focus Gi Group's positioning in the Italian market as an expert, approachable and reliable partner for candidates and clients, through a new visual identity and tone of voice. During my internship at CBA Design Italy I worked with the agency team on how the identity comes to life, from stationery and presentations to posters, offices, job fairs and the campaigns of the special projects.",
