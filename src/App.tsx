@@ -1858,7 +1858,7 @@ function TecaPlan() {
   const station = TECA_STATIONS[current]
   return (
     <div className="teca-plan reveal">
-      <p className="teca-plan__hint">Interactive plan · Choose a station on the plan or in the list</p>
+      <p className="teca-plan__hint">Interactive plan · Choose a station</p>
       <div className="teca-plan__map">
         <svg viewBox={`0 0 ${TECA_PLAN.width} ${TECA_PLAN.height}`} role="img" aria-label="Plan of the redesigned route, from the entrance through seven stations">
           <path d={TECA_PLAN.d} fillRule="evenodd" />
@@ -1880,15 +1880,19 @@ function TecaPlan() {
         ))}
       </div>
       <div className="teca-plan__side">
-      <ol className="teca-plan__legend">
+      <div className="logo-switcher__track teca-plan__track" role="group" aria-label="Stations">
         {TECA_STATIONS.map((item, index) => (
-          <li key={item.name}>
-            <button type="button" aria-pressed={index === current} aria-controls="teca-station" onClick={() => setCurrent(index)}>
-              <span>{String(index + 1).padStart(2, '0')}</span> {item.name}
-            </button>
-          </li>
+          <button
+            type="button"
+            key={item.name}
+            className={`logo-switcher__dot ${index === current ? 'is-active' : ''}`}
+            aria-label={`${index + 1}. ${item.name}`}
+            aria-pressed={index === current}
+            aria-controls="teca-station"
+            onClick={() => setCurrent(index)}
+          />
         ))}
-      </ol>
+      </div>
       <div id="teca-station" className="teca-plan__station" aria-live="polite">
         <span>Station {String(current + 1).padStart(2, '0')} of {String(TECA_STATIONS.length).padStart(2, '0')}</span>
         <strong>{station.name}</strong>
