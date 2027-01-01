@@ -1925,3 +1925,34 @@ figure.placeholder.hero__media.is-cropped .placeholder__surface { aspect-ratio: 
 .carousel__dots i.is-active { opacity: 1; }
 .outcome-rows + .carousel-rows { margin-top: min(18vw, 260px); }
 @media (max-width: 760px), (max-width: 1024px) and (orientation: portrait) { .outcome-rows + .carousel-rows { margin-top: 8px; } }
+
+/* Logo variants: one logo at a time in the middle, a line with three dots below to switch */
+.logo-switcher { margin-top: clamp(40px, 5vw, 72px); display: flex; flex-direction: column; align-items: center; }
+.logo-switcher__stage { position: relative; width: min(100%, 760px); height: clamp(200px, 26vw, 360px); }
+.logo-switcher__logo {
+  position: absolute; inset: 0; margin: auto; max-width: 100%; width: auto; object-fit: contain;
+  opacity: 0; transition: opacity 0.4s ease;
+}
+.logo-switcher__logo.is-active { opacity: 1; }
+.logo-switcher__logo--main { height: 62%; }
+.logo-switcher__logo--monogram { height: 100%; }
+.logo-switcher__logo--type { height: 26%; }
+.logo-switcher__track {
+  position: relative; width: min(70%, 520px); margin-top: clamp(40px, 5vw, 72px);
+  display: flex; justify-content: space-between; padding-bottom: 32px;
+}
+.logo-switcher__track::before { content: ''; position: absolute; left: 0; right: 0; top: 6px; height: 1px; background: currentColor; opacity: 0.35; }
+.logo-switcher__dot {
+  position: relative; width: 13px; height: 13px; padding: 0; border-radius: 50%; cursor: pointer;
+  border: 1px solid currentColor; background: #fff; color: inherit;
+}
+.logo-switcher__dot.is-active { background: currentColor; }
+.logo-switcher__dot:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.logo-switcher__label {
+  position: absolute; top: 24px; left: 50%; transform: translateX(-50%); white-space: nowrap;
+  font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0; transition: opacity 0.3s ease;
+}
+.logo-switcher__dot:first-child .logo-switcher__label { left: 0; transform: none; }
+.logo-switcher__dot:last-child .logo-switcher__label { left: auto; right: 0; transform: none; }
+.logo-switcher__dot.is-active .logo-switcher__label { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .logo-switcher__logo, .logo-switcher__label { transition: none; } }

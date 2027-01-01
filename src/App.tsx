@@ -477,6 +477,11 @@ const caseStudies = [
       alt: 'Mockup: a poster at Piccadilly Circus Underground station, a red ballet flat over light blue lace tights, with the ballerette logo.',
       whole: true,
     },
+    logos: [
+      { src: '/projects/ballerette/logo-main.png', label: 'Main logo', alt: 'The ballerette Roma main logo: a dachshund walking above the logotype, with ROMA below.', size: 'main' },
+      { src: '/projects/ballerette/logo-monogram.png', label: 'Monogram', alt: 'The monogram: a dachshund passing through two letters t, with ROMA beside them.', size: 'monogram' },
+      { src: '/projects/ballerette/logo-type.png', label: 'Type focus', alt: 'The ballerette logotype alone, with some letters in a heavier weight.', size: 'type' },
+    ],
     outcome: [
       { src: '/projects/ballerette/poster-chair.jpg', alt: 'Mockup: a poster with legs in lace tights and purple suede flats standing on a cane chair, with the ballerette logo.' },
       { src: '/projects/ballerette/bus-shelter.jpg', alt: "Mockup: a bus shelter poster at Borough Station, legs in red Mary Janes over a yellow armchair, 'Sofa, so good'." },
@@ -1005,6 +1010,40 @@ function ImageWall({
 // `squareOnPhone` crops a wide video with its subject in the middle to a square on phones, so the subject reads larger
 // Social posts shown one by one, like on Instagram: the cover first, then the other slides with the arrows
 // (or a swipe on a phone). Posts go two per row, the second lower, so the page keeps the staggered rhythm.
+// A brand's logo variants one at a time, centred, with a line of dots below to switch between them;
+// the name of the variant shown appears under its dot
+function LogoSwitcher({ logos }: { logos: { src: string; alt: string; label: string; size: string }[] }) {
+  const [active, setActive] = useState(0)
+  return (
+    <div className="logo-switcher">
+      <div className="logo-switcher__stage">
+        {logos.map((logo, i) => (
+          <img
+            key={logo.src}
+            src={asset(logo.src)}
+            alt={i === active ? logo.alt : ''}
+            aria-hidden={i !== active}
+            className={`logo-switcher__logo logo-switcher__logo--${logo.size} ${i === active ? 'is-active' : ''}`}
+          />
+        ))}
+      </div>
+      <div className="logo-switcher__track" role="group" aria-label="Logo variants">
+        {logos.map((logo, i) => (
+          <button
+            type="button"
+            key={logo.src}
+            className={`logo-switcher__dot ${i === active ? 'is-active' : ''}`}
+            aria-pressed={i === active}
+            onClick={() => setActive(i)}
+          >
+            <span className="logo-switcher__label">{logo.label}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 type CarouselPost = { title: string; slides: { src: string; alt: string }[] }
 function CarouselRows({ posts }: { posts: CarouselPost[] }) {
   const rows: CarouselPost[][] = []
@@ -1414,6 +1453,7 @@ function ProjectCase({ project }: { project: (typeof caseStudies)[number] }) {
   const media = project as {
     cover?: Pic & { phoneSrc?: string; focus?: string; crop?: readonly number[]; poster?: string; loopSilently?: boolean; whole?: boolean }
     carousels?: { title: string; slides: Pic[] }[]
+    logos?: { src: string; alt: string; label: string; size: string }[]
     outcome?: (Pic & { tall?: boolean; pair?: boolean; crop?: readonly number[]; poster?: string; autoPlay?: boolean; controls?: boolean; strip?: boolean })[]
     deep?: {
       context?: Pic
@@ -1677,6 +1717,7 @@ function ProjectCase({ project }: { project: (typeof caseStudies)[number] }) {
           <div className={`outcome-gallery outcome-gallery--${project.slug} reveal`}>
             <span className="outcome-gallery__number">03</span>
             <h2><Lines text={project.summary} /></h2>
+            {media.logos && <LogoSwitcher logos={media.logos} />}
             {media.carousels ? (
               <>
                 {media.outcome && <OutcomeRows items={media.outcome.map(({ src, alt }) => ({ src, alt, caption: alt, full: true }))} />}
