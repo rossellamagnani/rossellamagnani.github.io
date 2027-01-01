@@ -506,7 +506,7 @@ const caseStudies = [
     context: 'Internship at CBA Design Italy · for Epassi Italia',
     team: 'Group project, CBA Design Italy team',
     role: 'Social media and website for the transition',
-    tools: 'To be confirmed',
+    tools: 'Illustrator, Photoshop',
     shortTitle: "Safeguard what exists. Build what's next.",
     shortCopy:
       "Founded in 2002, Eudaimon was the first organisation to structure corporate welfare in Italy and, over twenty years, became the country's benchmark in the sector. After its acquisition by Epassi, the Finnish fintech and European leader in employee benefits, Eudaimon was about to become Epassi Italia. The challenge was to find the common ground between two identities and to protect everything that twenty years of trust had built. During my internship at CBA Design Italy, within the agency team, I took care of the social media and the website for the transition.",
@@ -1016,7 +1016,6 @@ function Carousel({ post, shifted = false, style }: { post: CarouselPost; shifte
         )}
       </div>
       <figcaption className="carousel__caption">
-        <span>{post.title}</span>
         {count > 1 && (
           <span className="carousel__dots" aria-label={`Slide ${index + 1} of ${count}`}>
             {post.slides.map((slide, k) => <i key={slide.src} className={k === index ? 'is-active' : ''} />)}

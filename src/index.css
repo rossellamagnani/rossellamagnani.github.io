@@ -1914,7 +1914,7 @@ figure.placeholder.hero__media.is-cropped .placeholder__surface { aspect-ratio: 
   .carousel__btn:not(:disabled):focus-visible { opacity: 1; }
 }
 .carousel__caption {
-  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  display: flex; justify-content: flex-end; align-items: center; gap: 12px;
   width: min(100%, calc((100svh - 160px) * 4 / 5)); margin: 12px auto 0;
   font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #6b6a66;
 }
