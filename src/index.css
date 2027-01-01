@@ -1980,3 +1980,5 @@ figure.placeholder.hero__media.is-cropped .placeholder__surface { aspect-ratio: 
   .orow--duo { flex-direction: column; gap: 8px; }
   .orow.orow--duo > .orow__item { width: 100% !important; }
 }
+/* on phones the second picture of this duo comes first */
+@media (max-width: 760px), (max-width: 1024px) and (orientation: portrait) { .orow--swap-phone { flex-direction: column-reverse; } }
