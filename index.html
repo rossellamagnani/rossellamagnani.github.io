@@ -1,6 +1,20 @@
 <!doctype html>
 <html lang="<!-- figma:lang -->">
   <head>
+    <script>
+      // After a new publication a page kept in the browser's cache can still ask for the previous files,
+      // which no longer exist, and only the plain text shows: load the page again, fresh, at most once in a minute
+      if (location.search.indexOf('fresh=') > -1) history.replaceState(null, '', location.pathname + location.hash)
+      addEventListener('error', function (e) {
+        var t = e.target
+        if (!t || (t.tagName !== 'SCRIPT' && t.tagName !== 'LINK')) return
+        if (!/\/assets\//.test(t.src || t.href || '')) return
+        var last = Number(sessionStorage.getItem('fresh-reload') || 0)
+        if (Date.now() - last < 60000) return
+        sessionStorage.setItem('fresh-reload', String(Date.now()))
+        location.replace(location.pathname + '?fresh=' + Date.now() + location.hash)
+      }, true)
+    </script>
     <!-- figma:head-start -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
