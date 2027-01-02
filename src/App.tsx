@@ -80,7 +80,7 @@ const caseStudies = [
     role: 'Audit, research, exhibition and visual design',
     tools: 'Rhino, Blender, Illustrator, InDesign, Photoshop',
     shortTitle: 'Ancient books, open to every sense.',
-    shortCopy: 'A design concept for the exhibition of Pavia\'s University Library, built on accessibility guidelines, research and an audit of the existing exhibition, and presented through 3D renders. Visitors who cannot see, who see little or who see well follow the same route and use the same stations.',
+    shortCopy: "My MSc thesis, an individual project: a design concept for the exhibition of Pavia's University Library, presented through 3D renders. In a museum the ancient book becomes an object to look at, closed in a glass case and out of reach, and Latin, old scripts and botanical codes add a cognitive barrier to the physical one. An audit of «Librària», the existing exhibition, read it through information, senses and cognition, user experience and space, and found five main issues, from too much text on the panels to a central module usable only through smooth glass. The project takes a structural approach. Instead of designing for sighted visitors and adding dedicated tools afterwards, it starts from the visitors who meet the greatest barriers and builds one experience for the widest possible audience. The strategy becomes thirteen principles, a visual identity for reading, with one typeface, Atkinson Hyperlegible, and two colours with a contrast of about 95%, and a new route of seven stations with vertical and tactile panels, reading planes at 105 cm with free space below for wheelchairs, and white resin reproductions to explore with the hands. Visitors who cannot see, who see little or who see well follow the same route and use the same stations. What is designed for the visitors who meet the greatest barriers ends up improving the experience for the widest possible audience.",
     summary:
       'An exhibition redesigned so that every visitor, sighted, partially sighted or blind, has the same experience of ancient books.',
     quickSteps: [
@@ -156,7 +156,7 @@ const caseStudies = [
     role: 'AI image generation, editorial design and layout',
     tools: 'Midjourney, Illustrator, InDesign, Photoshop',
     shortTitle: 'Eight masters, one algorithm, twenty new images.',
-    shortCopy: 'An exhibition concept for MEET Digital Culture Center in Milan, where twenty AI-generated works reinterpret the visual languages of Kusama, Hockney, Warhol, Monet, Modigliani, Canaletto, Murakami and Degas. A smartphone layer reveals the original behind each work, and a book, a brochure and postcards carry the project beyond the gallery. In our group I generated the images and designed and laid out the editorial system.',
+    shortCopy: "An exhibition concept for MEET Digital Culture Center in Milan, a group project. The debate on AI and creativity often stops at copying. Here the AI has an active role in the process, and the exhibition asks where the hierarchy between artist and tool breaks down. Twenty AI-generated works reinterpret the visual codes of Kusama, Hockney, Warhol, Monet, Modigliani, Canaletto, Murakami and Degas, images that feel familiar at first and reveal a new visual identity on closer observation. Scanning a work with a smartphone reveals the original artwork behind it, staging a dialogue between classical art and AI-assisted creation. A book on the theory behind the project, an introductory brochure and a set of postcards carry the project beyond the gallery. In our group I generated the images, and designed and laid out the editorial object. In the age of artificial intelligence, who or what is the artist?",
     summary:
       'A generative exhibition and editorial system that questions where authorship ends and artificial intelligence begins.',
     quickSteps: [
@@ -278,7 +278,7 @@ const caseStudies = [
     role: 'Positioning, brand identity, art direction',
     tools: 'Illustrator, Photoshop, Figma, Framer, InDesign',
     shortTitle: 'Paintings that hold a room like sculpture.',
-    shortCopy: 'A brand identity for a hyperrealist painter who wants his work to speak to architects, interior designers and collectors. I drew the logotype from his signature and designed a type system, a framing system for the paintings and a brand manual, shown here in mockups.',
+    shortCopy: "An independent, individual project for the hyperrealist painter Marco Magnani. The artist combines hyperrealist painting with the logic of design collecting, and wants his work to speak to architects, interior designers and collectors, presenting each painting as a piece chosen for a specific room rather than an image to look at. The identity treats every artwork as a structural presence capable of defining a space, and every element comes from the paintings. I redrew the logotype from his handwritten signature on a grid and built a type system that scales in multiples of three. In many of the paintings a woven textile partly covers the subject, and this became a system of irregular frames that show only close-up details of a canvas, while the palette of each application is sampled from the painting on display. The language stays minimal so that it never competes with the depth and contrast of the paintings. Everything is collected in a brand manual, with the brand and copy strategy, the messaging, the visual guidelines for logotype, colour and typography, and the applications.",
     summary:
       'A brand identity that brings hyperrealist painting into contemporary interiors.',
     quickSteps: [
@@ -1787,38 +1787,13 @@ function SovrapposizioniDeep({
   project: (typeof caseStudies)[number]
   deep: { generated?: { src: string; alt: string }[]; works?: { src: string; alt: string }[]; editorial?: { src: string; alt: string }[]; book?: { src: string; alt: string }[] }
 }) {
-  const [, masters, , beyond] = project.research
   const pictures = (list?: { src: string; alt: string }[], turn = 0) =>
     list && <OutcomeRows turn={turn} items={list.map(pic => ({ ...pic, caption: pic.alt }))} />
   return (
-    <>
-      <section id="research" className="section shell research sv-deep">
-        <div className="section-label reveal">Research</div>
-
-        <div className="sv-text reveal">
-          <SectionHeading number="01">{masters.title}</SectionHeading>
-          <p>{masters.copy}</p>
-        </div>
-        {deep.generated && <ImageWall pictures={deep.generated} label="Images generated while training the AI" />}
-
-      </section>
-
-      <section id="insight" className="insight reveal">
-        <div className="shell insight__inner">
-          <div className="section-label">Key insight</div>
-          <p><Lines text={project.insight} /></p>
-        </div>
-      </section>
-
-      <section className="section shell research sv-deep">
-        <div className="sv-text reveal">
-          <SectionHeading number="02">{beyond.title}</SectionHeading>
-          <p>{beyond.copy}</p>
-        </div>
-        {pictures(deep.book)}
-      </section>
-
-    </>
+    <section id="research" className="section shell research sv-deep">
+      {deep.generated && <ImageWall pictures={deep.generated} label="Images generated while training the AI" />}
+      {pictures(deep.book)}
+    </section>
   )
 }
 
@@ -1934,60 +1909,14 @@ function TecaDeep({
   project: (typeof caseStudies)[number]
   teca: { existing: ManualPic[]; identity: ManualPic[]; space: (ManualPic & { tall?: boolean })[] }
 }) {
-  const [, approach, principles, , space] = project.research
   const pictures = (list: (ManualPic & { tall?: boolean })[], turn = 0) => (
     <OutcomeRows turn={turn} items={list.map(pic => ({ ...pic, caption: pic.alt }))} />
   )
-  const text = (number: string, item: { title: string; copy: string }) => (
-    <div className="sv-text reveal">
-      <SectionHeading number={number}>{item.title}</SectionHeading>
-      <p>{item.copy}</p>
-    </div>
-  )
   return (
-    <>
-      <section id="research" className="section shell research sv-deep">
-        <div className="section-label reveal">Research</div>
-        {text('01', approach)}
-        <div className="approaches reveal">
-          {[
-            ['Integrative approach', '«Librària», the existing exhibition', 'What should the visitor see?', 'How do I make this content usable by those who cannot see it?'],
-            ['Structural approach', 'The ideal project', 'Through which senses can this content be perceived?', 'How do I make it engaging for every visitor?'],
-          ].map(([name, who, first, second]) => (
-            <div className="approach" key={name}>
-              <h3>{name}</h3>
-              <p className="approach__who">{who}</p>
-              <p className="approach__step"><span>First question</span>{first}</p>
-              <span className="approach__arrow" aria-hidden="true"><Arrow direction="down" /></span>
-              <p className="approach__step"><span>Second question</span>{second}</p>
-            </div>
-          ))}
-        </div>
-        {text('02', principles)}
-        <p className="principles__hint" aria-hidden="true">Scroll sideways <Arrow /></p>
-        <ol className="principles reveal" tabIndex={0} aria-label="The thirteen principles, scroll sideways">
-          {TECA_PRINCIPLES.map(([title, copy]) => (
-            <li key={title}>
-              <strong>{title}</strong>
-              <p>{copy}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section id="insight" className="insight reveal">
-        <div className="shell insight__inner">
-          <div className="section-label">Key insight</div>
-          <p><Lines text={project.insight} /></p>
-        </div>
-      </section>
-
-      <section className="section shell research sv-deep">
-        {text('03', space)}
-        <TecaPlan />
-        {pictures(teca.space, 2)}
-      </section>
-    </>
+    <section id="research" className="section shell research sv-deep">
+      <TecaPlan />
+      {pictures(teca.space, 2)}
+    </section>
   )
 }
 
@@ -2001,38 +1930,14 @@ function MarcoMagnaniDeep({
   project: (typeof caseStudies)[number]
   manual: { logotype: ManualPic[]; pages: ManualPic[]; pagesVideo: ManualPic; unveiling: ManualPic }
 }) {
-  const [, , language] = project.research
   const pictures = (list: ManualPic[], turn = 0) => (
     <OutcomeRows turn={turn} items={list.map(pic => ({ ...pic, caption: pic.alt }))} />
   )
   return (
-    <>
-      <section id="research" className="section shell research sv-deep">
-        <div className="section-label reveal">Research</div>
-
-        <div className="sv-text reveal">
-          <SectionHeading number="01">{language.title}</SectionHeading>
-          <p>{language.copy}</p>
-        </div>
-        {pictures(manual.logotype)}
-
-        <div className="sv-text reveal">
-          <SectionHeading number="02">The brand manual</SectionHeading>
-          <p>
-            Everything is collected in a brand manual: the brand and copy strategy, the messaging, the visual
-            guidelines for logotype, colour and typography, and the applications.
-          </p>
-        </div>
-        {pictures([manual.pagesVideo])}
-      </section>
-
-      <section id="insight" className="insight reveal">
-        <div className="shell insight__inner">
-          <div className="section-label">Key insight</div>
-          <p><Lines text={project.insight} /></p>
-        </div>
-      </section>
-    </>
+    <section id="research" className="section shell research sv-deep">
+      {pictures(manual.logotype)}
+      {pictures([manual.pagesVideo])}
+    </section>
   )
 }
 
@@ -2523,10 +2428,17 @@ function CaseStudy() {
           <div className="quick-read__title">
             <h2><Lines text="What does a sound feel like?" /></h2>
             <p>
-              Research into the instruments of the Studio di Fonologia RAI became an animated video
-              and a series of tactile artefacts that translate electronic music into images and relief.
-              In our group I developed the concept of the tactile artefacts and made them, and worked on
-              parts of the video.
+              A group project of five people. Research into the instruments of the Studio di Fonologia RAI
+              became an animated video and a series of tactile artefacts that translate electronic music into
+              images and relief, so that sound can be experienced through sight, touch and vibration, also by
+              people with hearing or visual disabilities. Three machines built at the Studio were the starting
+              point. The Tempophon stretches the duration of a sound without bending its tone, the Speed
+              Variator shifts pitch and duration together, and the Amplitude Modulator shapes intensity into
+              pulses and waves. Their sounds are rough, mechanical and material, and the design had to keep
+              that roughness, in something you can see and something you can hold. A study of sensory
+              translation explored how sound may be perceived through sight, touch and vibration, and Braille
+              tests shaped the scale, spacing and reading sequence of the texts. In our group I developed the
+              concept of the tactile artefacts and made them, and worked on parts of the video.
             </p>
           </div>
           <div className="quick-read__steps">
@@ -2546,68 +2458,31 @@ function CaseStudy() {
         </section>
 
         <div className="expanded-research deep-content">
-        <section id="research" className="section shell research">
-          <div className="section-label reveal">Research</div>
-
-          <div className="research-block reveal">
-            <SectionHeading number="01">The instruments</SectionHeading>
-            <p className="intro">
-              Three machines built at the Studio became the starting point for a visual and tactile vocabulary.
-            </p>
-            <div className="instrument-grid">
-              {instruments.map(instrument => (
-                <article className="instrument-card" key={instrument.name}>
-                  <Placeholder
-                    caption={`Archive photograph: ${instrument.name}`}
-                    alt={`Archive photograph of the ${instrument.name}.`}
-                    src={instrument.image}
-                  />
-                  <div className="instrument-card__body">
-                    <h3><Lines text={instrument.name} /></h3>
-                    <p>{instrument.description}</p>
-                    <strong>{instrument.keyword}</strong>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-
-          <div className="research-row accessibility reveal">
-            <div className="research-copy">
-              <SectionHeading number="02">Accessibility research</SectionHeading>
-              <p>
-                A study of sensory translation explored how sound may be perceived through sight,
-                touch and vibration. In parallel, Braille tests shaped the scale, spacing and reading
-                sequence of the accompanying texts.
-              </p>
-            </div>
-            <OutcomeRows
-              items={[
-                {
-                  caption: 'From sound to tactile pattern',
-                  alt: 'An illustrative animation, not a recording of the instruments. For each instrument a line draws its sound and turns into the relief pattern, which rises in 3D: the Tempophon into triangular sections, longer and shorter; the Speed Variator into squares stacked and turning; the Amplitude Modulator into parallel crests, softer and tighter, that never touch.',
-                  src: '/media/oltre-lascolto-sound-pattern.mp4',
-                  phoneSrc: '/media/oltre-lascolto-sound-pattern-phone.mp4',
-                  phonePoster: '/media/oltre-lascolto-sound-pattern-phone.jpg',
-                  poster: '/media/oltre-lascolto-sound-pattern.jpg',
-                  full: true,
-                  autoPlay: true,
-                  controls: false,
-                },
-              ]}
-            />
-          </div>
+        <section id="research" className="section shell research sv-deep">
+          <OutcomeRows
+            items={instruments.map(instrument => ({
+              caption: `Archive photograph: ${instrument.name}`,
+              alt: `Archive photograph of the ${instrument.name}.`,
+              src: instrument.image,
+              strip: true,
+            }))}
+          />
+          <OutcomeRows
+            items={[
+              {
+                caption: 'From sound to tactile pattern',
+                alt: 'An illustrative animation, not a recording of the instruments. For each instrument a line draws its sound and turns into the relief pattern, which rises in 3D: the Tempophon into triangular sections, longer and shorter; the Speed Variator into squares stacked and turning; the Amplitude Modulator into parallel crests, softer and tighter, that never touch.',
+                src: '/media/oltre-lascolto-sound-pattern.mp4',
+                phoneSrc: '/media/oltre-lascolto-sound-pattern-phone.mp4',
+                phonePoster: '/media/oltre-lascolto-sound-pattern-phone.jpg',
+                poster: '/media/oltre-lascolto-sound-pattern.jpg',
+                full: true,
+                autoPlay: true,
+                controls: false,
+              },
+            ]}
+          />
         </section>
-
-        <section id="insight" className="insight reveal">
-          <div className="shell insight__inner">
-            <div className="section-label">Key insight</div>
-            <p>
-              <Lines text="The sounds of the Studio are rough, mechanical and material. The design had to keep that roughness, in something you can see and something you can hold." />
-            </p>
-          </div>
-        </section>
-
         </div>
 
         <section id="outcome" className="section shell outcome">

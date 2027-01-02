@@ -2016,3 +2016,5 @@ figure.placeholder.hero__media.is-cropped .placeholder__surface { aspect-ratio: 
 /* a single wider picture (OutcomeRows `wide`): four of the seven columns */
 .orow.orow--wide > .orow__item { width: calc((100% - 48px) * 4 / 7 + 24px) !important; }
 @media (max-width: 760px), (max-width: 1024px) and (orientation: portrait) { .orow.orow--wide > .orow__item { width: 100% !important; } }
+/* Oltre l'ascolto: the three archive photographs of the instruments at one height */
+.orow--strip:has(img[src*="/projects/oltre/"]) img { aspect-ratio: 941 / 1080; height: auto !important; object-fit: cover; }
