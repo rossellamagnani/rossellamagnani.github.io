@@ -2069,8 +2069,8 @@ main .orow--flow figure.placeholder .placeholder__surface > video {
   .teca-plan .teca-plan__station { text-align: left !important; min-height: 200px; }
 }
 
-/* Marco Magnani: the brand manual picture runs edge to edge of the screen */
-.orow:has(img[src*="marco-magnani-manual"]) { display: block; width: 100vw; margin-inline: calc(50% - 50vw); }
+/* Marco Magnani: the brand manual picture as wide as the page, margin to margin, whatever the screen height */
+.orow:has(img[src*="marco-magnani-manual"]) { display: block; }
 .orow:has(img[src*="marco-magnani-manual"]) .orow__item,
 main .orow:has(img[src*="marco-magnani-manual"]) figure.placeholder .placeholder__surface { width: 100% !important; max-width: none !important; margin: 0 !important; }
 main .orow:has(img[src*="marco-magnani-manual"]) figure.placeholder .placeholder__surface > img { width: 100% !important; height: auto !important; max-height: none !important; }
