@@ -2074,3 +2074,9 @@ main .orow--flow figure.placeholder .placeholder__surface > video {
 .orow:has(img[src*="marco-magnani-manual"]) .orow__item,
 main .orow:has(img[src*="marco-magnani-manual"]) figure.placeholder .placeholder__surface { width: 100% !important; max-width: none !important; margin: 0 !important; }
 main .orow:has(img[src*="marco-magnani-manual"]) figure.placeholder .placeholder__surface > img { width: 100% !important; height: auto !important; max-height: none !important; }
+
+/* Teca plan: smaller, lighter numbers */
+.teca-plan__dot { width: 24px; height: 24px; border-width: 1px; font-size: 11px; font-weight: 400; }
+.teca-plan__dot:hover { transform: none; background: #f2f1ee; }
+.teca-plan__dot.is-current { transform: none; background: #61242D; }
+@media (max-width: 760px), (max-width: 1024px) and (orientation: portrait) { .teca-plan__dot { width: 20px; height: 20px; font-size: 10px; } }
