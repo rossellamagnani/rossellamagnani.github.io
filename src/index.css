@@ -2018,3 +2018,13 @@ figure.placeholder.hero__media.is-cropped .placeholder__surface { aspect-ratio: 
 @media (max-width: 760px), (max-width: 1024px) and (orientation: portrait) { .orow.orow--wide > .orow__item { width: 100% !important; } }
 /* Oltre l'ascolto: the three archive photographs of the instruments at one height */
 .orow--strip:has(img[src*="/projects/oltre/"]) img { aspect-ratio: 941 / 1080; height: auto !important; object-fit: cover; }
+/* One vertical gap between pictures everywhere: after the logos, the plan or the image wall, between two
+   groups of pictures, and from the pictures above the gallery to the gallery */
+.logo-switcher + .outcome-rows, .teca-plan + .outcome-rows, .image-wall + .outcome-rows, .outcome-rows + .outcome-rows { margin-top: min(18vw, 260px); }
+.expanded-research .sv-deep:last-child { padding-bottom: 0; }
+.expanded-research + #outcome { padding-top: 0; }
+.expanded-research + #outcome .outcome-gallery > .outcome-rows:first-child { margin-top: min(18vw, 260px); }
+@media (max-width: 760px), (max-width: 1024px) and (orientation: portrait) {
+  .logo-switcher + .outcome-rows, .teca-plan + .outcome-rows, .image-wall + .outcome-rows, .outcome-rows + .outcome-rows,
+  .expanded-research + #outcome .outcome-gallery > .outcome-rows:first-child { margin-top: 8px; }
+}
