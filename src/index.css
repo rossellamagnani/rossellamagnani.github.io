@@ -2097,3 +2097,15 @@ main .orow:has(img[src*="marco-magnani-manual"]) figure.placeholder .placeholder
   .case:has(.outcome-gallery--crossing-kyiv, .outcome-gallery--a-drop-of-corruption) #outcome { padding-top: 0; }
   .case:has(.outcome-gallery--crossing-kyiv, .outcome-gallery--a-drop-of-corruption) #outcome .outcome-rows { margin-top: 40px; }
 }
+
+@media (max-width: 760px), (max-width: 1024px) and (orientation: portrait) {
+  /* Phone: the logos of Ballerette and the logotype of Marco Magnani halfway between the steps and the first picture */
+  .case:has(.logo-switcher) .quick-read,
+  .case:has(video[src*="marco-magnani-logotype"]) .quick-read { padding-bottom: 0; }
+  .case:has(.logo-switcher) #outcome { padding-top: 0; }
+  .case:has(.logo-switcher) .logo-switcher { margin-top: 51px; }
+  .case .outcome-gallery .logo-switcher + .outcome-rows { margin-top: 78px !important; }
+  .case:has(video[src*="marco-magnani-logotype"]) .expanded-research .sv-deep { padding-top: 0; }
+  .case .sv-deep > .outcome-rows:has(video[src*="marco-magnani-logotype"]) { margin-top: 80px; }
+  .outcome-rows:has(video[src*="marco-magnani-logotype"]) + .outcome-rows { margin-top: 80px; }
+}
