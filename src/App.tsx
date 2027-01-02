@@ -500,6 +500,8 @@ const caseStudies = [
       { src: '/projects/ballerette/insoles.jpg', alt: 'Mockup: leather insoles with the embossed Ballerette logo.', duo: true },
       { src: '/projects/ballerette/shop-front.jpg', alt: "Mockup: a shop front with a light blue arched frame, the Ballerette logo on the glass, the headline 'Rome wasn't built in heels' and the shop inside.", duo: true },
       { src: '/projects/ballerette/shop-interior.jpg', alt: 'Mockup: inside the shop, flats on orange tiled shelves, a wavy pink mirror and a striped bench on an olive rug with burgundy and pink edges.', duo: true },
+      { src: '/projects/ballerette/bags.jpg', alt: 'Mockup: two stacked shopping bags with vertical stripes, orange and pink with an orange handle on top, brown and light blue with a brown handle below, with small dachshunds peeking out of the stripes and the Ballerette logotype.', duo: true },
+      { src: '/projects/ballerette/tissue-sticker.jpg', alt: 'Mockup: a square white sticker with the embossed monogram and ROMA, sealing light blue tissue paper.', duo: true },
       { src: '/projects/ballerette/bench.jpg', alt: "Mockup: a lilac bench in front of an orange wall with the Ballerette logo, 'Next time wear the flats'.", duo: true },
       { src: '/projects/ballerette/dog-toys.jpg', alt: 'Mockup: dog toy bones in the colours of the palette, printed with the monogram.', duo: true },
     ],
