@@ -492,7 +492,7 @@ const caseStudies = [
     outcome: [
       { src: '/projects/ballerette/poster-chair.jpg', alt: 'Mockup: a poster with legs in lace tights and purple suede flats standing on a cane chair, with the Ballerette logo.', solo: true },
       { src: '/projects/ballerette/bus-shelter.jpg', alt: "Mockup: a bus shelter poster at Borough Station, legs in red Mary Janes over a yellow armchair, 'Sofa, so good'.", solo: true },
-      { src: '/projects/ballerette/piccadilly-billboard.jpg', alt: "Mockup: a curved billboard at Piccadilly Circus, a dachshund sniffing a pair of turquoise flats on a table, 'The toughest critic in London'.", solo: true },
+      { src: '/projects/ballerette/piccadilly-billboard.jpg', alt: "Mockup: a curved billboard at Piccadilly Circus, a dachshund sniffing a pair of turquoise flats on a table, 'The toughest critic in London'.", solo: true, wide: true },
       { src: '/media/ballerette-stopmotion.mp4', poster: '/media/ballerette-stopmotion.jpg', alt: 'Stop motion video: coloured sheets with the patterns of the identity follow one another under the Ballerette logo.', autoPlay: true, controls: false, duo: true },
       { src: '/projects/ballerette/magazine.jpg', alt: 'Mockup: a magazine spread with six pairs of flats and Mary Janes worn with coloured socks, and the Ballerette logo.', duo: true },
       ...BALLERETTE_BOXES.map(box => ({ ...box, strip: true })),
@@ -1164,7 +1164,7 @@ function CycleSlot({ pics, offset, style }: { pics: readonly { src: string; alt:
   )
 }
 
-type OutcomePic = { src?: string; alt?: string; caption: string; tall?: boolean; pair?: boolean; full?: boolean; span?: number; squareOnPhone?: boolean; phoneSrc?: string; phonePoster?: string; poster?: string; autoPlay?: boolean; controls?: boolean; crop?: readonly number[]; strip?: boolean; duo?: boolean; swapOnPhone?: boolean; solo?: boolean; side?: number; cycle?: readonly { src: string; alt: string }[]; offset?: number }
+type OutcomePic = { src?: string; alt?: string; caption: string; tall?: boolean; pair?: boolean; full?: boolean; span?: number; squareOnPhone?: boolean; phoneSrc?: string; phonePoster?: string; poster?: string; autoPlay?: boolean; controls?: boolean; crop?: readonly number[]; strip?: boolean; duo?: boolean; swapOnPhone?: boolean; solo?: boolean; wide?: boolean; side?: number; cycle?: readonly { src: string; alt: string }[]; offset?: number }
 function OutcomeRows({ items, turn = 0 }: { items: OutcomePic[]; turn?: number }) {
   type Cell = OutcomePic & { start: number; span: number; shift?: boolean }
   const rows: Cell[][] = []
@@ -1229,7 +1229,7 @@ function OutcomeRows({ items, turn = 0 }: { items: OutcomePic[]; turn?: number }
     <div className="outcome-rows">
       {rows.map((row, r) => (
         <div
-          className={`orow ${row[0].strip ? 'orow--strip' : ''} ${row[0].duo || row[0].solo ? `orow--duo orow--duo-${['centre', 'left', 'right'][row[0].side ?? 0]}` : ''} ${row[0].swapOnPhone ? 'orow--swap-phone' : ''}`}
+          className={`orow ${row[0].strip ? 'orow--strip' : ''} ${row[0].duo || row[0].solo ? `orow--duo orow--duo-${['centre', 'left', 'right'][row[0].side ?? 0]}` : ''} ${row[0].swapOnPhone ? 'orow--swap-phone' : ''} ${row[0].wide ? 'orow--wide' : ''}`}
           key={r}
           style={row[0].strip ? ({ '--n': row.length } as React.CSSProperties) : undefined}
         >
@@ -1507,7 +1507,7 @@ function ProjectCase({ project }: { project: (typeof caseStudies)[number] }) {
     cover?: Pic & { phoneSrc?: string; focus?: string; crop?: readonly number[]; poster?: string; loopSilently?: boolean; whole?: boolean }
     carousels?: { title: string; slides: Pic[] }[]
     logos?: { src: string; alt: string; label: string; size: string }[]
-    outcome?: (Pic & { tall?: boolean; pair?: boolean; crop?: readonly number[]; poster?: string; autoPlay?: boolean; controls?: boolean; strip?: boolean; duo?: boolean; swapOnPhone?: boolean; solo?: boolean; side?: number; cycle?: { src: string; alt: string }[]; offset?: number })[]
+    outcome?: (Pic & { tall?: boolean; pair?: boolean; crop?: readonly number[]; poster?: string; autoPlay?: boolean; controls?: boolean; strip?: boolean; duo?: boolean; swapOnPhone?: boolean; solo?: boolean; wide?: boolean; side?: number; cycle?: { src: string; alt: string }[]; offset?: number })[]
     deep?: {
       context?: Pic
       framework?: Pic
@@ -1737,8 +1737,6 @@ function ProjectCase({ project }: { project: (typeof caseStudies)[number] }) {
         <section id="outcome" className="section shell outcome">
           {/* Each project composes its outcome images differently on the four-column grid */}
           <div className={`outcome-gallery outcome-gallery--${project.slug} reveal`}>
-            <span className="outcome-gallery__number">03</span>
-            <h2><Lines text={project.summary} /></h2>
             {media.logos && <LogoSwitcher logos={media.logos} />}
             {media.carousels ? (
               <>
@@ -1748,7 +1746,7 @@ function ProjectCase({ project }: { project: (typeof caseStudies)[number] }) {
             ) : <OutcomeRows
               items={
                 media.outcome
-                  ? media.outcome.map(({ src, alt, tall, pair, crop, poster, autoPlay, controls, strip, duo, swapOnPhone, solo, side, cycle, offset }) => ({ src, alt, tall, pair, crop, poster, autoPlay, controls, strip, duo, swapOnPhone, solo, side, cycle, offset, caption: alt ?? '' }))
+                  ? media.outcome.map(({ src, alt, tall, pair, crop, poster, autoPlay, controls, strip, duo, swapOnPhone, solo, wide, side, cycle, offset }) => ({ src, alt, tall, pair, crop, poster, autoPlay, controls, strip, duo, swapOnPhone, solo, wide, side, cycle, offset, caption: alt ?? '' }))
                   : project.slug === 'a-drop-of-corruption'
                     ? [{ caption: `${project.title}: video` }]
                     : [
@@ -2614,8 +2612,6 @@ function CaseStudy() {
 
         <section id="outcome" className="section shell outcome">
           <div className="outcome-gallery outcome-gallery--oltre-lascolto reveal">
-            <span className="outcome-gallery__number">03</span>
-            <h2><Lines text="Designing with, not only for, the senses." /></h2>
             <OutcomeRows
               items={[
                 {

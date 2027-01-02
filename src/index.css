@@ -2011,3 +2011,8 @@ figure.placeholder.hero__media.is-cropped .placeholder__surface { aspect-ratio: 
 }
 /* no frame behind the plan on phones either */
 @media (max-width: 760px), (max-width: 1024px) and (orientation: portrait) { .teca-plan { background: none; padding: 0; } }
+/* Computer: the concept text runs to a little past the middle of the page, closer to the width of its title */
+@media (min-width: 761px) and (orientation: landscape), (min-width: 1025px) { .quick-read__title > p { max-width: min(100%, 55vw); } }
+/* a single wider picture (OutcomeRows `wide`): four of the seven columns */
+.orow.orow--wide > .orow__item { width: calc((100% - 48px) * 4 / 7 + 24px) !important; }
+@media (max-width: 760px), (max-width: 1024px) and (orientation: portrait) { .orow.orow--wide > .orow__item { width: 100% !important; } }
