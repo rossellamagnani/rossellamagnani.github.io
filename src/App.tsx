@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
+import MEDIA_RATIOS from './mediaRatios.json'
 import { TECA_PLAN } from './tecaPlan'
 
 const instruments = [
@@ -321,8 +322,8 @@ const caseStudies = [
       logotype: [{ src: '/media/marco-magnani-logotype.mp4', poster: '/media/marco-magnani-logotype.jpg', alt: "From the artist's scanned signature to the logotype: the brushed outline is redrawn curve by curve as a vector, with its anchor points and handles, then filled.", full: true, autoPlay: true, controls: false }],
       // the brand manual as one picture: a grid of its pages, cut at every edge as if it went on
       pagesVideo: {
-        src: '/media/marco-magnani-manual-grid.jpg',
-        alt: 'A grid of pages from the brand manual, cut at every edge as if it went on: brand strategy, copy strategy, brand messaging, the logotype and its rules, colours, typography and the applications.',
+        src: '/media/marco-magnani-manual-pages.jpg',
+        alt: 'Eight pages from the brand manual in two rows, cut at the edges as if they went on: the opening portrait, the logotype, the logotype on light, dark and painted grounds, the favicon built from the M, the brochure, the typeface Space Grotesk, the unveiling system and the colour palette sampled from the paintings.',
         full: true,
       },
       pages: [3, 5, 7, 8, 9, 13, 19, 21, 25, 33, 37, 39, 41, 42, 44, 45, 47, 48, 49, 50, 51, 52, 53, 54, 55, 60, 61, 63, 66, 67, 69, 71].map(n => ({
@@ -443,7 +444,6 @@ const caseStudies = [
     cover: {
       src: '/projects/pasticceria-900/stacked.jpg',
       alt: 'Mockup: a stack of Pasticceria 900 boxes, cream and red, with the Liberty pattern, the FOCACCIA 900 lettering and rope handles.',
-      whole: true,
     },
     outcome: [
       { src: '/projects/pasticceria-900/three-boxes.jpg', alt: 'Mockup: three boxes balanced on one another, showing the lid and the FOCACCIA lettering.' },
@@ -707,7 +707,6 @@ const caseStudies = [
     cover: {
       src: '/projects/pro-brera.svg',
       alt: 'P.R.O. Brera poster with its headline in red and black.',
-      whole: true, // shown in its own proportions, not cropped to the opening
     },
     outcome: [
       { src: `/media/58c8100e22.gif`, alt: 'Animated set of P.R.O. Brera posters: brutalist typography, symbolic icons and a raw graphic style.' },
@@ -1225,9 +1224,54 @@ function OutcomeRows({ items, turn = 0 }: { items: OutcomePic[]; turn?: number }
       i += 1
     }
   }
+  // Every row of pictures but the full-width ones, the click-to-play videos and the cycling slots flows:
+  // its pictures sit 4px apart at one height (each as wide as its proportions ask), the same height on
+  // every row where the page is wide enough, and the row is placed centre, left or right in turn
+  const ratioOf = (cell: OutcomePic) =>
+    cell.crop ? cell.crop[2] / cell.crop[3] : (cell.src && (MEDIA_RATIOS as Record<string, number>)[cell.src]) || 16 / 9
+  const flows = (row: Cell[]) =>
+    !row.some(cell => cell.cycle) &&
+    !(row.length === 1 && (row[0].full || row[0].span === 6 || (/\.mp4$/.test(row[0].src ?? '') && !row[0].autoPlay)))
+  let flowTurn = turn
+  const flowSide = rows.map(row => {
+    if (!flows(row) || row.length >= 3) return 0
+    return row[0].side ?? flowTurn++ % 3
+  })
   return (
     <div className="outcome-rows">
-      {rows.map((row, r) => (
+      {rows.map((row, r) => flows(row) ? (
+        <div
+          className={`orow orow--flow orow--flow-${['centre', 'left', 'right'][flowSide[r]]} ${row[0].swapOnPhone ? 'orow--swap-phone' : ''}`}
+          key={r}
+          style={{ '--n': row.length, '--sum': row.reduce((t, cell) => t + ratioOf(cell), 0) } as React.CSSProperties}
+        >
+          {row.map(cell => (
+            <Placeholder
+              key={cell.src ?? `${r}-${cell.start}`}
+              className={`orow__item ${cell.crop ? 'is-cropped' : ''} ${cell.squareOnPhone ? 'is-square-phone' : ''}`}
+              caption={cell.caption}
+              alt={cell.alt}
+              src={cell.src}
+              poster={cell.poster}
+              phoneSrc={cell.phoneSrc}
+              phonePoster={cell.phonePoster}
+              autoPlay={cell.autoPlay}
+              controls={cell.controls ?? true}
+              style={
+                {
+                  '--ar': ratioOf(cell),
+                  ...(cell.crop && {
+                    '--crop-ratio': `${cell.crop[2]} / ${cell.crop[3]}`,
+                    '--crop-w': `${(cell.crop[4] / cell.crop[2]) * 100}%`,
+                    '--crop-x': `${(-cell.crop[0] / cell.crop[2]) * 100}%`,
+                    '--crop-y': `${(-cell.crop[1] / cell.crop[3]) * 100}%`,
+                  }),
+                } as React.CSSProperties
+              }
+            />
+          ))}
+        </div>
+      ) : (
         <div
           className={`orow ${row[0].strip ? 'orow--strip' : ''} ${row[0].duo || row[0].solo ? `orow--duo orow--duo-${['centre', 'left', 'right'][row[0].side ?? 0]}` : ''} ${row[0].swapOnPhone ? 'orow--swap-phone' : ''} ${row[0].wide ? 'orow--wide' : ''}`}
           key={r}
