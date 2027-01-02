@@ -323,7 +323,7 @@ const caseStudies = [
       // the brand manual as one picture: a grid of its pages, cut at every edge as if it went on
       pagesVideo: {
         src: '/media/marco-magnani-manual.jpg',
-        alt: 'Twelve pages from the brand manual in three offset rows, cut at the edges as if they went on: the opening portrait, the logotype, the logotype on light, dark and painted grounds, the favicon built from the M, the brochure, the typeface Space Grotesk, the unveiling system, the colour palette sampled from the paintings, and, from the strategy, the brand character, the Brand strategy opening, the positioning statement and the Brand messaging opening.',
+        alt: 'Twelve pages from the brand manual in three offset rows, cut at the edges as if they went on: at the top the strategy, with the brand character, the positioning statement, the copy strategy and the artist introducing himself; in the middle the brochure, the typeface Space Grotesk, the unveiling system and the colour palette sampled from the paintings; at the bottom the opening portrait, the logotype, the logotype on light, dark and painted grounds and the favicon built from the M.',
         full: true,
       },
       pages: [3, 5, 7, 8, 9, 13, 19, 21, 25, 33, 37, 39, 41, 42, 44, 45, 47, 48, 49, 50, 51, 52, 53, 54, 55, 60, 61, 63, 66, 67, 69, 71].map(n => ({
@@ -710,8 +710,6 @@ const caseStudies = [
     },
     outcome: [
       { src: `/media/58c8100e22.gif`, alt: 'Animated set of P.R.O. Brera posters: brutalist typography, symbolic icons and a raw graphic style.' },
-      { src: `/media/a75a152e3b.png`, alt: 'P.R.O. Brera sticker: a graphic reinterpretation of the Virgin Mary with a finger on her lips, asking for silence.', tall: true },
-      { src: `/media/f78bdcfdf1.png`, alt: 'P.R.O. Brera sticker: a pointing finger inside a circle, a cryptic wayfinding sign.', tall: true },
       { src: `/media/db9e367a9e.jpg`, alt: "The collective's manifesto posted on a wooden door: red and black text listing the students' five demands." },
       { src: `/media/63e7e07593.jpg`, alt: 'Hands leafing through the P.R.O. Brera fanzine: an engraving-style illustration on one side, a graphic page on the other.' },
       { src: `/media/01a3bfaf62.jpg`, alt: 'Folding map of the secret underground route, with its points of interest.' },

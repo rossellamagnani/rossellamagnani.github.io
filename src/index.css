@@ -2033,7 +2033,8 @@ figure.placeholder.hero__media.is-cropped .placeholder__surface { aspect-ratio: 
   display: flex; gap: 4px; align-items: flex-start;
   /* one height for every row, the one of the stop motion and the magazine in Ballerette, unless the row
      would then be wider than the page */
-  --row-h: min(55.35vw, 100svh - 100px);
+  /* the height of a duo picture of Ballerette (3/7 of the page wide, 3:4), whatever the height of the screen */
+  --row-h: calc(((100% - 48px) * 3 / 7 + 16px) / .75);
   width: min(100%, calc(var(--row-h) * var(--sum) + (var(--n) - 1) * 4px));
 }
 .orow--flow-centre { margin-inline: auto; }
@@ -2067,3 +2068,9 @@ main .orow--flow figure.placeholder .placeholder__surface > video {
   .teca-plan__track { margin-top: 0; }
   .teca-plan .teca-plan__station { text-align: left !important; min-height: 200px; }
 }
+
+/* Marco Magnani: the brand manual picture runs edge to edge of the screen */
+.orow:has(img[src*="marco-magnani-manual"]) { display: block; width: 100vw; margin-inline: calc(50% - 50vw); }
+.orow:has(img[src*="marco-magnani-manual"]) .orow__item,
+main .orow:has(img[src*="marco-magnani-manual"]) figure.placeholder .placeholder__surface { width: 100% !important; max-width: none !important; margin: 0 !important; }
+main .orow:has(img[src*="marco-magnani-manual"]) figure.placeholder .placeholder__surface > img { width: 100% !important; height: auto !important; max-height: none !important; }
