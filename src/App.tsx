@@ -322,8 +322,8 @@ const caseStudies = [
       logotype: [{ src: '/media/marco-magnani-logotype.mp4', poster: '/media/marco-magnani-logotype.jpg', alt: "From the artist's scanned signature to the logotype: the brushed outline is redrawn curve by curve as a vector, with its anchor points and handles, then filled.", full: true, autoPlay: true, controls: false }],
       // the brand manual as one picture: a grid of its pages, cut at every edge as if it went on
       pagesVideo: {
-        src: '/media/marco-magnani-manual-pages.jpg',
-        alt: 'Eight pages from the brand manual in two rows, cut at the edges as if they went on: the opening portrait, the logotype, the logotype on light, dark and painted grounds, the favicon built from the M, the brochure, the typeface Space Grotesk, the unveiling system and the colour palette sampled from the paintings.',
+        src: '/media/marco-magnani-manual.jpg',
+        alt: 'Twelve pages from the brand manual in three offset rows, cut at the edges as if they went on: the opening portrait, the logotype, the logotype on light, dark and painted grounds, the favicon built from the M, the brochure, the typeface Space Grotesk, the unveiling system, the colour palette sampled from the paintings, and, from the strategy, the brand character, the Brand strategy opening, the positioning statement and the Brand messaging opening.',
         full: true,
       },
       pages: [3, 5, 7, 8, 9, 13, 19, 21, 25, 33, 37, 39, 41, 42, 44, 45, 47, 48, 49, 50, 51, 52, 53, 54, 55, 60, 61, 63, 66, 67, 69, 71].map(n => ({
