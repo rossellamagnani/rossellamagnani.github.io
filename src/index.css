@@ -2080,3 +2080,6 @@ main .orow:has(img[src*="marco-magnani-manual"]) figure.placeholder .placeholder
 .teca-plan__dot:hover { transform: none; background: #f2f1ee; }
 .teca-plan__dot.is-current { transform: none; background: #61242D; }
 @media (max-width: 760px), (max-width: 1024px) and (orientation: portrait) { .teca-plan__dot { width: 20px; height: 20px; font-size: 10px; } }
+
+/* Teca plan: the seven dots without the line that joins them */
+.teca-plan__track::before { display: none; }
