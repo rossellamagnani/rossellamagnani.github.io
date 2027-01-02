@@ -2016,8 +2016,6 @@ figure.placeholder.hero__media.is-cropped .placeholder__surface { aspect-ratio: 
 /* a single wider picture (OutcomeRows `wide`): four of the seven columns */
 .orow.orow--wide > .orow__item { width: calc((100% - 48px) * 4 / 7 + 24px) !important; }
 @media (max-width: 760px), (max-width: 1024px) and (orientation: portrait) { .orow.orow--wide > .orow__item { width: 100% !important; } }
-/* Oltre l'ascolto: the three archive photographs of the instruments at one height */
-.orow--strip:has(img[src*="/projects/oltre/"]) img { aspect-ratio: 941 / 1080; height: auto !important; object-fit: cover; }
 /* One vertical gap between pictures everywhere: after the logos, the plan or the image wall, between two
    groups of pictures, and from the pictures above the gallery to the gallery */
 .logo-switcher + .outcome-rows, .teca-plan + .outcome-rows, .image-wall + .outcome-rows, .outcome-rows + .outcome-rows { margin-top: min(18vw, 260px); }
@@ -2027,4 +2025,45 @@ figure.placeholder.hero__media.is-cropped .placeholder__surface { aspect-ratio: 
 @media (max-width: 760px), (max-width: 1024px) and (orientation: portrait) {
   .logo-switcher + .outcome-rows, .teca-plan + .outcome-rows, .image-wall + .outcome-rows, .outcome-rows + .outcome-rows,
   .expanded-research + #outcome .outcome-gallery > .outcome-rows:first-child { margin-top: 8px; }
+}
+
+/* Flowing rows (OutcomeRows): pictures 4px apart at one height, each as wide as its proportions ask,
+   the row placed centre, left or right */
+.orow.orow--flow {
+  display: flex; gap: 4px; align-items: flex-start;
+  /* one height for every row, the one of the stop motion and the magazine in Ballerette, unless the row
+     would then be wider than the page */
+  --row-h: min(55.35vw, 100svh - 100px);
+  width: min(100%, calc(var(--row-h) * var(--sum) + (var(--n) - 1) * 4px));
+}
+.orow--flow-centre { margin-inline: auto; }
+.orow--flow-left { margin-inline: 0 auto; }
+.orow--flow-right { margin-inline: auto 0; }
+.orow.orow--flow > .orow__item { flex: calc(var(--ar) * 100) 1 0%; min-width: 0; width: auto !important; }
+main .orow--flow figure.placeholder .placeholder__surface,
+main .orow--flow figure.placeholder.is-cropped .placeholder__surface:has(> img) {
+  width: 100% !important; max-width: none; height: auto !important; max-height: none !important; aspect-ratio: var(--ar) !important; margin: 0;
+}
+main .orow--flow figure.placeholder:not(.is-cropped) .placeholder__surface > img,
+main .orow--flow figure.placeholder .placeholder__surface > video {
+  width: 100% !important; height: 100% !important; max-width: none !important; max-height: none !important; object-fit: cover;
+}
+@media (max-width: 760px), (max-width: 1024px) and (orientation: portrait) {
+  .orow.orow--flow { flex-direction: column; gap: 8px; width: 100%; margin-inline: 0; }
+  .orow.orow--flow.orow--swap-phone { flex-direction: column-reverse; }
+  .orow.orow--flow > .orow__item { flex: none; width: 100% !important; }
+  main .orow--flow figure.placeholder.is-square-phone .placeholder__surface { aspect-ratio: 1 !important; }
+}
+
+/* Project details: more room between the two columns */
+.hero .facts { column-gap: clamp(40px, 5vw, 88px); }
+
+/* Computer: the plan of the Teca on the left, the station beside it on the right */
+@media (min-width: 761px) and (orientation: landscape), (min-width: 1025px) {
+  .teca-plan { display: grid !important; grid-template-columns: minmax(0, 2.2fr) minmax(260px, 1fr); column-gap: clamp(32px, 4vw, 72px); align-items: center; }
+  .teca-plan__hint { grid-column: 1 / -1; text-align: left; }
+  .teca-plan__map { width: 100% !important; margin: 0 !important; }
+  .teca-plan__side { width: 100%; align-items: flex-start; }
+  .teca-plan__track { margin-top: 0; }
+  .teca-plan .teca-plan__station { text-align: left !important; min-height: 200px; }
 }
