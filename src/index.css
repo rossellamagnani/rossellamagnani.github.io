@@ -2083,3 +2083,17 @@ main .orow:has(img[src*="marco-magnani-manual"]) figure.placeholder .placeholder
 
 /* Teca plan: the seven dots without the line that joins them */
 .teca-plan__track::before { display: none; }
+
+/* Teca plan: no dots beside the plan, a station is chosen on the plan itself */
+.teca-plan__track { display: none !important; }
+.teca-plan .teca-plan__station { margin-top: 0 !important; }
+
+@media (max-width: 760px), (max-width: 1024px) and (orientation: portrait) {
+  /* Phone: a little more room between the logo and the pictures below it */
+  .logo-switcher + .outcome-rows,
+  .outcome-rows:has(video[src*="marco-magnani-logotype"]) + .outcome-rows { margin-top: 48px; }
+  /* Phone: a single picture or video as far from the steps above as from the next project below */
+  .case:has(.outcome-gallery--crossing-kyiv, .outcome-gallery--a-drop-of-corruption) .quick-read { padding-bottom: 16px; }
+  .case:has(.outcome-gallery--crossing-kyiv, .outcome-gallery--a-drop-of-corruption) #outcome { padding-top: 0; }
+  .case:has(.outcome-gallery--crossing-kyiv, .outcome-gallery--a-drop-of-corruption) #outcome .outcome-rows { margin-top: 40px; }
+}
