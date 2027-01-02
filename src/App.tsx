@@ -1161,7 +1161,7 @@ function CycleSlot({ pics, offset, style }: { pics: readonly { src: string; alt:
   )
 }
 
-type OutcomePic = { src?: string; alt?: string; caption: string; tall?: boolean; pair?: boolean; full?: boolean; span?: number; squareOnPhone?: boolean; phoneSrc?: string; phonePoster?: string; poster?: string; autoPlay?: boolean; controls?: boolean; crop?: readonly number[]; strip?: boolean; duo?: boolean; swapOnPhone?: boolean; solo?: boolean; wide?: boolean; side?: number; cycle?: readonly { src: string; alt: string }[]; offset?: number }
+type OutcomePic = { src?: string; alt?: string; caption: string; ratio?: number; tall?: boolean; pair?: boolean; full?: boolean; span?: number; squareOnPhone?: boolean; phoneSrc?: string; phonePoster?: string; poster?: string; autoPlay?: boolean; controls?: boolean; crop?: readonly number[]; strip?: boolean; duo?: boolean; swapOnPhone?: boolean; solo?: boolean; wide?: boolean; side?: number; cycle?: readonly { src: string; alt: string }[]; offset?: number }
 function OutcomeRows({ items, turn = 0 }: { items: OutcomePic[]; turn?: number }) {
   type Cell = OutcomePic & { start: number; span: number; shift?: boolean }
   const rows: Cell[][] = []
@@ -1226,7 +1226,7 @@ function OutcomeRows({ items, turn = 0 }: { items: OutcomePic[]; turn?: number }
   // its pictures sit 4px apart at one height (each as wide as its proportions ask), the same height on
   // every row where the page is wide enough, and the row is placed centre, left or right in turn
   const ratioOf = (cell: OutcomePic) =>
-    cell.crop ? cell.crop[2] / cell.crop[3] : (cell.src && (MEDIA_RATIOS as Record<string, number>)[cell.src]) || 16 / 9
+    cell.ratio ?? (cell.crop ? cell.crop[2] / cell.crop[3] : (cell.src && (MEDIA_RATIOS as Record<string, number>)[cell.src]) || 16 / 9)
   const flows = (row: Cell[]) =>
     !row.some(cell => cell.cycle) &&
     !(row.length === 1 && (row[0].full || row[0].span === 6 || (/\.mp4$/.test(row[0].src ?? '') && !row[0].autoPlay)))
@@ -2507,6 +2507,8 @@ function CaseStudy() {
               alt: `Archive photograph of the ${instrument.name}.`,
               src: instrument.image,
               strip: true,
+              // the three archive photographs at one size, the taller one trimmed at top and bottom
+              ratio: 941 / 1080,
             }))}
           />
           <OutcomeRows
