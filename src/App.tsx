@@ -483,7 +483,6 @@ const caseStudies = [
     cover: {
       src: '/projects/ballerette/underground-poster.jpg',
       alt: 'Mockup: a poster at Piccadilly Circus Underground station, a red ballet flat over light blue lace tights, with the Ballerette logo.',
-      whole: true,
     },
     logos: [
       { src: '/projects/ballerette/logo-main.png', label: 'Main logo', alt: 'The Ballerette Roma main logo: a dachshund walking above the logotype, with ROMA below.', size: 'main' },
